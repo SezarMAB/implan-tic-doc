@@ -1,87 +1,20 @@
-"""POST /analyze — accepts a radiograph upload, returns ranked top-3 stub
-predictions.
-
-POC wiring: no auth. The route still returns a schema-valid fixed stub
-response so the endpoint is reachable end-to-end while T1.7 wires the
-real pipeline (stub InferenceSource → gate → templates → persistence).
-"""
+"""POST /analyze — full stub-backed pipeline (T1.7)."""
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
-from typing import Any
-from uuid import uuid4
-
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from sqlalchemy.orm import Session
 
 from app import contract
+from app.api.dependencies import get_catalog_service, get_inference_source, get_session
+from app.catalog import CatalogService
 from app.config import Settings, get_settings
+from app.inference.interface import InferenceSource
 from app.logging import get_logger
+from app.pipeline import run_analysis
 
 router = APIRouter(tags=["analyze"])
 log = get_logger(__name__)
-
-
-_BANNER = "POC — not for clinical use, synthetic data only."
-_IMPLANT_WARNING = "POC — not for clinical use, synthetic data only."
-
-
-def _stub_response_dict(settings: Settings) -> dict[str, Any]:
-    """Schema-valid 'unknown' stub payload built as a dict so the strict
-    literal types on the generated models do not fight Python's defaults.
-
-    T1.7 replaces this with real-pipeline output via the InferenceSource.
-    """
-
-    case_id = uuid4()
-    return {
-        "case_id": str(case_id),
-        "status": "ok",
-        "image_quality": "warn",
-        "research_only": True,
-        "warning_banner": _BANNER,
-        "implants": [
-            {
-                "index": 0,
-                "box": [0, 0, 1, 1],
-                "crop_url": f"/api/cases/{case_id}/crops/0.png",
-                "predictions": [
-                    {
-                        "manufacturer": "stub-manufacturer-a",
-                        "system": "stub-system-a",
-                        "connection": "internal hex",
-                        "confidence": 0.33,
-                    },
-                    {
-                        "manufacturer": "stub-manufacturer-b",
-                        "system": "stub-system-b",
-                        "connection": "internal hex",
-                        "confidence": 0.33,
-                    },
-                    {
-                        "manufacturer": "stub-manufacturer-c",
-                        "system": "stub-system-c",
-                        "connection": "conical",
-                        "confidence": 0.34,
-                    },
-                ],
-                "decision": "unknown",
-                "catalog": {"look_alikes": [], "component_refs": []},
-                "explanation": (
-                    "Confidence is too low to suggest a system. Re-take with higher "
-                    "resolution and tighter crop. POC — not for clinical use, "
-                    "synthetic data only."
-                ),
-                "warning": _IMPLANT_WARNING,
-            }
-        ],
-        "model_versions": {
-            "detector": settings.stub_detector_version,
-            "classifier": settings.stub_classifier_version,
-            "source": "stub",
-        },
-        "created_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-    }
 
 
 @router.post(
@@ -93,8 +26,11 @@ async def analyze(
     image: UploadFile = File(..., description="PNG or JPEG radiograph image."),
     client_hints: str | None = Form(default=None),
     settings: Settings = Depends(get_settings),
+    session: Session = Depends(get_session),
+    catalog: CatalogService = Depends(get_catalog_service),
+    inference_source: InferenceSource = Depends(get_inference_source),
 ) -> contract.AnalyzeResponse:
-    del client_hints  # consumed in T1.7
+    del client_hints  # consumed in T2.3 client-side gate, server is authoritative.
     if image.content_type and image.content_type not in settings.accepted_mime_types:
         raise HTTPException(
             status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
@@ -118,12 +54,18 @@ async def analyze(
             },
         )
 
-    payload = _stub_response_dict(settings)
-    response = contract.AnalyzeResponse.model_validate(payload)
-    log.info(
-        "analyze.stub",
-        case_id=str(response.case_id),
-        bytes=len(body),
-        implants=len(response.implants),
+    outcome = run_analysis(
+        image_bytes=body,
+        session=session,
+        catalog=catalog,
+        inference_source=inference_source,
+        settings=settings,
     )
-    return response
+    log.info(
+        "analyze.case_created",
+        case_id=str(outcome.case_id),
+        content_hash_prefix=outcome.content_hash[:8],
+        bytes=len(body),
+        implants=len(outcome.response.implants),
+    )
+    return outcome.response

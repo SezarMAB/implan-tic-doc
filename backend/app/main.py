@@ -1,8 +1,8 @@
 """FastAPI application factory (POC build).
 
-Mounts unauthenticated routers under `/api`, configures CORS for the local
-Vite dev server, wires structured logging. Errors raised by route handlers
-are serialised into the contract's `Error` shape.
+Builds the engine, session factory, and stub `InferenceSource` once at
+startup and stashes them on `app.state`. Per-request dependencies in
+`app.api.dependencies` read from `app.state`.
 
 POC posture: no auth, single user, localhost only. The `/auth/login` shape
 remains in `shared/contract/openapi.yaml` as reserved for a future MVP
@@ -20,6 +20,10 @@ from fastapi.responses import JSONResponse
 
 from app.api import analyze, cases, feedback, health
 from app.config import Settings, get_settings
+from app.db.engine import create_engine_from_url, session_factory
+from app.db.models import Base, CatalogSystem
+from app.db.seed import seed_catalog
+from app.inference.stub import load_stub_inference_source
 from app.logging import configure_logging, get_logger
 
 
@@ -32,10 +36,36 @@ def _error_payload(
     return body
 
 
+def _bootstrap_db(
+    settings: Settings,
+) -> tuple[object, object]:
+    """Create engine + factory and ensure the schema + catalog are ready.
+
+    Uses `Base.metadata.create_all` so a fresh `poc.db` is usable from
+    `make dev` without a manual `make migrate`. Alembic is still the
+    source of truth for migration history (see `alembic/`).
+    """
+
+    engine = create_engine_from_url(settings.database_url)
+    Base.metadata.create_all(bind=engine)
+    factory = session_factory(engine)
+    with factory() as session:
+        if session.query(CatalogSystem).count() == 0:
+            seed_catalog(session)
+            session.commit()
+    return engine, factory
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging(dev=False)
     log = get_logger("app")
+
+    engine, factory = _bootstrap_db(settings)
+    inference_source = load_stub_inference_source(
+        manifest_path=settings.fixtures_manifest_path,
+        fixtures_dir=settings.fixtures_dir,
+    )
 
     app = FastAPI(
         title="Implantic API",
@@ -44,6 +74,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
         openapi_url="/api/openapi.json",
     )
+    app.state.engine = engine
+    app.state.session_factory = factory
+    app.state.inference_source = inference_source
 
     app.add_middleware(
         CORSMiddleware,
@@ -77,7 +110,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             ),
         )
 
-    log.info("app.start", version=settings.version, inference_source=settings.inference_source)
+    log.info(
+        "app.start",
+        version=settings.version,
+        inference_source=settings.inference_source,
+        db=settings.database_url,
+    )
     return app
 
 

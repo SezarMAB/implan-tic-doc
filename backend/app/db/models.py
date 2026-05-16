@@ -114,7 +114,9 @@ class Case(Base):
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
     # POC has no auth; user_email is nullable so we can attribute later.
     user_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
-    content_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
+    # NOT unique — same image uploaded twice creates two distinct cases
+    # (each `/analyze` call is a fresh audit event).
+    content_hash: Mapped[str] = mapped_column(String(64), index=True, nullable=False)
     image_quality: Mapped[str] = mapped_column(String(16), nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False)
     model_version_id: Mapped[str] = mapped_column(

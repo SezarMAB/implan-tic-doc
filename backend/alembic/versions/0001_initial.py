@@ -64,7 +64,7 @@ def upgrade() -> None:
         "cases",
         sa.Column("id", sa.Uuid(), primary_key=True),
         sa.Column("user_email", sa.String(length=255), nullable=True),
-        sa.Column("content_hash", sa.String(length=64), nullable=False, unique=True, index=True),
+        sa.Column("content_hash", sa.String(length=64), nullable=False, index=True),
         sa.Column("image_quality", sa.String(length=16), nullable=False),
         sa.Column("status", sa.String(length=32), nullable=False),
         sa.Column(

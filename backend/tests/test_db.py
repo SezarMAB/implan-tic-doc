@@ -157,7 +157,10 @@ def test_fk_cases_to_model_versions_enforced(seeded) -> None:
         s.rollback()
 
 
-def test_content_hash_unique(seeded) -> None:
+def test_content_hash_not_unique_each_upload_is_a_fresh_case(seeded) -> None:
+    """Duplicate uploads are two separate audit events (POC chose non-unique
+    content_hash so the user can re-upload without surprises)."""
+
     with seeded() as s:
         c1 = Case(
             id=uuid4(),
@@ -176,9 +179,7 @@ def test_content_hash_unique(seeded) -> None:
             created_at=datetime.now(UTC),
         )
         s.add_all([c1, c2])
-        with pytest.raises(IntegrityError):
-            s.flush()
-        s.rollback()
+        s.flush()  # must NOT raise.
 
 
 def test_audit_log_append_only_blocks_update(db) -> None:
