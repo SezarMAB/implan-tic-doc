@@ -6,6 +6,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PocBanner } from "@/components/PocBanner";
 import { UploadPage } from "@/pages/UploadPage";
+import type * as QualityModule from "@/lib/qualityGate";
+
+// The upload page spawns a Web Worker for the in-browser quality gate
+// (T2.3). Vitest's jsdom env doesn't ship Worker; mock the helper so the
+// tests focus on the upload flow.
+vi.mock("@/lib/qualityGate", async () => {
+  const actual = await vi.importActual<typeof QualityModule>("@/lib/qualityGate");
+  return {
+    ...actual,
+    runQualityGate: vi.fn(async () => ({
+      verdict: "pass" as const,
+      reasons: [],
+      blur_score: 200,
+      min_dimension_px: 512,
+      width: 512,
+      height: 768,
+    })),
+  };
+});
 
 function renderUpload() {
   const qc = new QueryClient({
