@@ -1,0 +1,31 @@
+import { Outlet, Route, Routes } from "react-router-dom";
+
+import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { PocBanner } from "@/components/PocBanner";
+import { HomePage } from "@/pages/HomePage";
+import { PlaceholderPage } from "@/pages/PlaceholderPage";
+
+function Layout() {
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <PocBanner />
+      <ErrorBoundary>
+        <Outlet />
+      </ErrorBoundary>
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/upload" element={<PlaceholderPage title="Upload" taskId="T2.2" />} />
+        <Route path="/result/:caseId" element={<PlaceholderPage title="Result" taskId="T2.4" />} />
+        <Route path="/history" element={<PlaceholderPage title="History" taskId="T2.6" />} />
+        <Route path="*" element={<PlaceholderPage title="Not found" taskId="—" />} />
+      </Route>
+    </Routes>
+  );
+}
