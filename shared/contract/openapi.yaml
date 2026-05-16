@@ -1,0 +1,690 @@
+openapi: 3.1.0
+info:
+  title: Implantic API
+  version: 0.1.0
+  summary: Research-only dental implant recognition API (stub-first MVP).
+  description: |
+    **Frozen contract.** Single source of truth for backend and frontend.
+    Do not modify without explicit human review (halt-and-ask). Locks the
+    shape of `/analyze` and `/feedback` exactly per §7 of the MVP plan, with
+    the following clarifications added at T0.3:
+
+    * `case_id` is surfaced on `/analyze` so `/feedback` can reference it.
+    * `image_quality ∈ {acceptable, warn, reject}` is enumerated.
+    * `decision ∈ {confident, review_required, unknown}` is enumerated.
+    * Manufacturer / system / connection are opaque strings — the [H] T0.1
+      pick of 5 systems / 3 manufacturers does **not** reopen this contract.
+    * `crop_url` / `catalog_url` are same-origin relative paths.
+    * `predictions` is **exactly top-3**; the calibrated confidence is a
+      probability in [0, 1].
+    * `warning_banner` and per-implant `warning` strings are present on every
+      successful response — the research-only banner is part of the wire
+      format, not just UI copy.
+  contact:
+    name: Implantic research team
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit/
+
+servers:
+  - url: /api
+    description: Same-origin SPA proxy (self-hosted only).
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: health
+  - name: auth
+  - name: analyze
+  - name: feedback
+  - name: cases
+
+paths:
+  /health:
+    get:
+      tags: [health]
+      operationId: getHealth
+      security: []
+      summary: Liveness + version probe.
+      responses:
+        "200":
+          description: Service alive.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HealthResponse" }
+              examples:
+                ok:
+                  $ref: "#/components/examples/HealthOk"
+
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      security: []
+      summary: Access-list login. Returns a short-lived bearer token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LoginRequest" }
+            examples:
+              accessList:
+                $ref: "#/components/examples/LoginRequestExample"
+      responses:
+        "200":
+          description: Token issued.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LoginResponse" }
+              examples:
+                token:
+                  $ref: "#/components/examples/LoginResponseExample"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+
+  /analyze:
+    post:
+      tags: [analyze]
+      operationId: analyze
+      summary: Analyse an uploaded radiograph crop.
+      description: |
+        Multipart upload of a single radiograph image. The backend anonymises
+        the image at ingest (strips metadata, persists content-hash only),
+        runs detect → classify → confidence gate → deterministic explanation
+        templates, and returns ranked top-3 predictions per detected implant
+        with a calibrated confidence and an explicit `decision` ∈
+        `{confident, review_required, unknown}`. **Never returns a single
+        definitive answer; always top-3 + decision.**
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: "#/components/schemas/AnalyzeRequest" }
+            encoding:
+              image:
+                contentType: image/png, image/jpeg
+              client_hints:
+                contentType: application/json
+      responses:
+        "200":
+          description: Analysis complete.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AnalyzeResponse" }
+              examples:
+                confident:
+                  $ref: "#/components/examples/AnalyzeConfident"
+                unknown:
+                  $ref: "#/components/examples/AnalyzeUnknown"
+                multiImplant:
+                  $ref: "#/components/examples/AnalyzeMultiImplant"
+                noImplants:
+                  $ref: "#/components/examples/AnalyzeNoImplants"
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "413": { $ref: "#/components/responses/PayloadTooLarge" }
+        "415": { $ref: "#/components/responses/UnsupportedMediaType" }
+
+  /feedback:
+    post:
+      tags: [feedback]
+      operationId: submitFeedback
+      summary: Append-only human feedback for a prior case.
+      description: |
+        Records `correct | wrong | corrected` against a specific implant from
+        a prior `/analyze` response, identified by `case_id` + `implant_index`.
+        On `verdict = corrected`, `corrected_label` is required. The server
+        writes an append-only feedback event; no record is ever overwritten
+        or silently dropped (the client retries on failure).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/FeedbackRequest" }
+            examples:
+              correct: { $ref: "#/components/examples/FeedbackCorrect" }
+              wrong:   { $ref: "#/components/examples/FeedbackWrong" }
+              corrected: { $ref: "#/components/examples/FeedbackCorrected" }
+      responses:
+        "201":
+          description: Feedback recorded.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FeedbackResponse" }
+              examples:
+                accepted: { $ref: "#/components/examples/FeedbackResponseExample" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+
+  /cases:
+    get:
+      tags: [cases]
+      operationId: listCases
+      summary: List prior cases for the authenticated user (history view).
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated history.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CaseListResponse" }
+              examples:
+                history: { $ref: "#/components/examples/CaseListExample" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Short-lived JWT issued by `/auth/login`. Access-list gated.
+
+  responses:
+    Unauthorized:
+      description: Missing / invalid token, or user not on access list.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    BadRequest:
+      description: Schema-invalid request body.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Referenced resource (e.g. case_id) does not exist.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    PayloadTooLarge:
+      description: Image exceeds the server-side size limit.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    UnsupportedMediaType:
+      description: File is not an accepted image MIME type (png, jpeg).
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required: [status, version, model_versions, research_only]
+      properties:
+        status: { type: string, enum: [ok] }
+        version:
+          type: string
+          description: Backend semver, e.g. "0.1.0".
+        research_only:
+          type: boolean
+          const: true
+          description: Hard-coded true. The wire format itself encodes the safety invariant.
+        model_versions: { $ref: "#/components/schemas/ModelVersions" }
+
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          description: Must appear on the server-side access list.
+        access_code:
+          type: string
+          description: Optional second factor (research-pilot shared secret).
+
+    LoginResponse:
+      type: object
+      additionalProperties: false
+      required: [access_token, token_type, expires_in, research_only]
+      properties:
+        access_token: { type: string, minLength: 1 }
+        token_type: { type: string, const: bearer }
+        expires_in:
+          type: integer
+          minimum: 60
+          maximum: 86400
+          description: Token lifetime in seconds. Short-lived by policy.
+        research_only:
+          type: boolean
+          const: true
+
+    AnalyzeRequest:
+      type: object
+      additionalProperties: false
+      required: [image]
+      properties:
+        image:
+          type: string
+          format: binary
+          description: Single radiograph image, PNG or JPEG.
+        client_hints: { $ref: "#/components/schemas/ClientHints" }
+
+    ClientHints:
+      type: object
+      additionalProperties: false
+      description: |
+        Optional client-side quality-gate result (T2.3). Informational only —
+        the server makes its own determination and never relies on the client
+        for safety decisions.
+      properties:
+        quality_gate:
+          type: object
+          additionalProperties: false
+          required: [verdict]
+          properties:
+            verdict: { type: string, enum: [pass, warn] }
+            blur_score: { type: number, minimum: 0 }
+            min_dimension_px: { type: integer, minimum: 1 }
+
+    AnalyzeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - case_id
+        - status
+        - image_quality
+        - research_only
+        - warning_banner
+        - implants
+        - model_versions
+        - created_at
+      properties:
+        case_id:
+          type: string
+          format: uuid
+          description: Server-issued identifier referenced by `/feedback`.
+        status:
+          type: string
+          enum: [ok, no_implants_detected]
+        image_quality:
+          type: string
+          enum: [acceptable, warn, reject]
+        research_only:
+          type: boolean
+          const: true
+        warning_banner:
+          type: string
+          const: "Research use only — not for clinical decisions."
+        implants:
+          type: array
+          items: { $ref: "#/components/schemas/Implant" }
+        model_versions: { $ref: "#/components/schemas/ModelVersions" }
+        created_at:
+          type: string
+          format: date-time
+          description: RFC 3339 timestamp, UTC.
+
+    Implant:
+      type: object
+      additionalProperties: false
+      required:
+        - index
+        - box
+        - crop_url
+        - predictions
+        - decision
+        - catalog
+        - explanation
+        - warning
+      properties:
+        index:
+          type: integer
+          minimum: 0
+          description: Stable 0-based index within the response.
+        box:
+          type: array
+          minItems: 4
+          maxItems: 4
+          description: Pixel-space bounding box [x1, y1, x2, y2].
+          items: { type: integer, minimum: 0 }
+        crop_url:
+          type: string
+          format: uri-reference
+          description: Same-origin relative path to the cropped region (e.g. `/api/cases/{id}/crops/{i}.png`).
+        predictions:
+          type: array
+          minItems: 3
+          maxItems: 3
+          description: Exactly top-3 ranked predictions. Safety invariant.
+          items: { $ref: "#/components/schemas/Prediction" }
+        decision:
+          type: string
+          enum: [confident, review_required, unknown]
+          description: |
+            Output of the confidence + margin gate (T1.6). `unknown` means the
+            UI MUST NOT present any of the predictions as an answer.
+        catalog: { $ref: "#/components/schemas/CatalogRefs" }
+        explanation:
+          type: string
+          minLength: 1
+          description: |
+            Deterministic template output (T1.5). Never LLM-generated. Server
+            MUST refuse to populate this from a free-text source.
+        warning:
+          type: string
+          const: "Research use only. Not for clinical decisions."
+
+    Prediction:
+      type: object
+      additionalProperties: false
+      required: [manufacturer, system, connection, confidence]
+      properties:
+        manufacturer:
+          type: string
+          minLength: 1
+          description: Opaque label until [H] T0.1 picks the 5 systems.
+        system:
+          type: string
+          minLength: 1
+        connection:
+          type: string
+          minLength: 1
+          description: e.g. "internal hex", "conical", "external hex".
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Calibrated probability (post temperature scaling once T3.4 runs).
+        catalog_system_id:
+          type: string
+          description: Stable foreign key into `catalog_systems`.
+
+    CatalogRefs:
+      type: object
+      additionalProperties: false
+      properties:
+        look_alikes:
+          type: array
+          items: { type: string }
+          description: Human-readable look-alike system names (T1.4 lookalike_clusters).
+        component_refs:
+          type: array
+          items: { type: string }
+          description: Catalog component reference codes.
+        catalog_url:
+          type: string
+          format: uri-reference
+          description: Same-origin link to the catalog system page.
+
+    ModelVersions:
+      type: object
+      additionalProperties: false
+      required: [detector, classifier, source]
+      properties:
+        detector: { type: string, minLength: 1 }
+        classifier: { type: string, minLength: 1 }
+        source:
+          type: string
+          enum: [stub, real]
+          description: |
+            `stub` for the T1.3 stub, `real` once T3.6 is wired behind the
+            feature flag. UI may surface this for transparency.
+
+    FeedbackRequest:
+      type: object
+      additionalProperties: false
+      required: [case_id, implant_index, verdict]
+      properties:
+        case_id: { type: string, format: uuid }
+        implant_index: { type: integer, minimum: 0 }
+        verdict:
+          type: string
+          enum: [correct, wrong, corrected]
+        corrected_label: { $ref: "#/components/schemas/CorrectedLabel" }
+      allOf:
+        - if:
+            properties:
+              verdict: { const: corrected }
+            required: [verdict]
+          then:
+            required: [corrected_label]
+
+    CorrectedLabel:
+      type: object
+      additionalProperties: false
+      required: [manufacturer, system]
+      properties:
+        manufacturer: { type: string, minLength: 1 }
+        system: { type: string, minLength: 1 }
+        connection: { type: string }
+        note:
+          type: string
+          maxLength: 500
+          description: Free-text annotator note. Never used by the model; surfaced only for review.
+
+    FeedbackResponse:
+      type: object
+      additionalProperties: false
+      required: [feedback_event_id, accepted]
+      properties:
+        feedback_event_id: { type: string, format: uuid }
+        accepted: { type: boolean, const: true }
+
+    CaseListResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/CaseSummary" }
+        next_cursor:
+          oneOf:
+            - { type: string }
+            - { type: "null" }
+
+    CaseSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - case_id
+        - created_at
+        - image_quality
+        - implant_count
+        - top_decision
+        - top_prediction_label
+      properties:
+        case_id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        image_quality:
+          type: string
+          enum: [acceptable, warn, reject]
+        implant_count: { type: integer, minimum: 0 }
+        top_decision:
+          type: string
+          enum: [confident, review_required, unknown]
+        top_prediction_label:
+          type: string
+          description: Human-readable summary, e.g. "Osstem TSIII" or "unknown".
+
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          description: Stable machine-readable error code, e.g. "invalid_image".
+        message:
+          type: string
+          description: Human-readable summary.
+        details:
+          type: object
+          additionalProperties: true
+
+  examples:
+
+    HealthOk:
+      summary: Healthy backend with stub model loaded.
+      value:
+        status: ok
+        version: "0.1.0"
+        research_only: true
+        model_versions:
+          detector: yolo11-stub-v0
+          classifier: effnetv2-stub-v0
+          source: stub
+
+    LoginRequestExample:
+      value:
+        email: researcher@example.org
+        access_code: "RPILOT-2026"
+
+    LoginResponseExample:
+      value:
+        access_token: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.stub.stub"
+        token_type: bearer
+        expires_in: 900
+        research_only: true
+
+    AnalyzeConfident:
+      summary: One implant, gate output = review_required (matches §7 example).
+      value:
+        case_id: "11111111-1111-4111-8111-111111111111"
+        status: ok
+        image_quality: acceptable
+        research_only: true
+        warning_banner: "Research use only — not for clinical decisions."
+        implants:
+          - index: 0
+            box: [120, 340, 210, 520]
+            crop_url: "/api/cases/11111111-1111-4111-8111-111111111111/crops/0.png"
+            predictions:
+              - { manufacturer: "Osstem",   system: "TSIII",      connection: "internal hex", confidence: 0.72, catalog_system_id: "osstem_tsiii" }
+              - { manufacturer: "Dentium",  system: "Implantium", connection: "internal hex", confidence: 0.18, catalog_system_id: "dentium_implantium" }
+              - { manufacturer: "Straumann", system: "BLT",        connection: "conical",      confidence: 0.06, catalog_system_id: "straumann_blt" }
+            decision: review_required
+            catalog:
+              look_alikes: ["Dentium Implantium"]
+              component_refs: ["OST-FIX-TSIII-4012"]
+              catalog_url: "/api/catalog/systems/osstem_tsiii"
+            explanation: "Closest match: Osstem TSIII (moderate confidence). Connection family: internal hex. Research use only — verify against records."
+            warning: "Research use only. Not for clinical decisions."
+        model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
+        created_at: "2026-05-16T14:02:00Z"
+
+    AnalyzeUnknown:
+      summary: Below-threshold result; UI must show the unknown state.
+      value:
+        case_id: "22222222-2222-4222-8222-222222222222"
+        status: ok
+        image_quality: warn
+        research_only: true
+        warning_banner: "Research use only — not for clinical decisions."
+        implants:
+          - index: 0
+            box: [200, 400, 260, 540]
+            crop_url: "/api/cases/22222222-2222-4222-8222-222222222222/crops/0.png"
+            predictions:
+              - { manufacturer: "Osstem",   system: "TSIII", connection: "internal hex", confidence: 0.31 }
+              - { manufacturer: "Dentium",  system: "Implantium", connection: "internal hex", confidence: 0.27 }
+              - { manufacturer: "Straumann", system: "BLT",        connection: "conical",      confidence: 0.22 }
+            decision: unknown
+            catalog:
+              look_alikes: []
+              component_refs: []
+            explanation: "Confidence is too low to suggest a system. Re-take with higher resolution and tighter crop. Research use only — verify against records."
+            warning: "Research use only. Not for clinical decisions."
+        model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
+        created_at: "2026-05-16T14:05:00Z"
+
+    AnalyzeMultiImplant:
+      summary: Two implants detected in one image.
+      value:
+        case_id: "33333333-3333-4333-8333-333333333333"
+        status: ok
+        image_quality: acceptable
+        research_only: true
+        warning_banner: "Research use only — not for clinical decisions."
+        implants:
+          - index: 0
+            box: [80, 320, 170, 500]
+            crop_url: "/api/cases/33333333-3333-4333-8333-333333333333/crops/0.png"
+            predictions:
+              - { manufacturer: "Straumann", system: "BLT", connection: "conical", confidence: 0.81 }
+              - { manufacturer: "Osstem",    system: "TSIII", connection: "internal hex", confidence: 0.12 }
+              - { manufacturer: "Dentium",   system: "Implantium", connection: "internal hex", confidence: 0.07 }
+            decision: confident
+            catalog:
+              look_alikes: []
+              component_refs: ["STR-BLT-RC-4810"]
+              catalog_url: "/api/catalog/systems/straumann_blt"
+            explanation: "Closest match: Straumann BLT (high confidence). Connection family: conical. Research use only — verify against records."
+            warning: "Research use only. Not for clinical decisions."
+          - index: 1
+            box: [240, 330, 330, 510]
+            crop_url: "/api/cases/33333333-3333-4333-8333-333333333333/crops/1.png"
+            predictions:
+              - { manufacturer: "Osstem", system: "TSIII", connection: "internal hex", confidence: 0.65 }
+              - { manufacturer: "Dentium", system: "Implantium", connection: "internal hex", confidence: 0.25 }
+              - { manufacturer: "Straumann", system: "BLT", connection: "conical", confidence: 0.10 }
+            decision: review_required
+            catalog: { look_alikes: ["Dentium Implantium"], component_refs: [] }
+            explanation: "Closest match: Osstem TSIII (moderate confidence). Connection family: internal hex. Research use only — verify against records."
+            warning: "Research use only. Not for clinical decisions."
+        model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
+        created_at: "2026-05-16T14:07:00Z"
+
+    AnalyzeNoImplants:
+      summary: Image accepted but the detector found nothing.
+      value:
+        case_id: "44444444-4444-4444-8444-444444444444"
+        status: no_implants_detected
+        image_quality: acceptable
+        research_only: true
+        warning_banner: "Research use only — not for clinical decisions."
+        implants: []
+        model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
+        created_at: "2026-05-16T14:09:00Z"
+
+    FeedbackCorrect:
+      value: { case_id: "11111111-1111-4111-8111-111111111111", implant_index: 0, verdict: correct }
+
+    FeedbackWrong:
+      value: { case_id: "11111111-1111-4111-8111-111111111111", implant_index: 0, verdict: wrong }
+
+    FeedbackCorrected:
+      value:
+        case_id: "11111111-1111-4111-8111-111111111111"
+        implant_index: 0
+        verdict: corrected
+        corrected_label:
+          manufacturer: "Straumann"
+          system: "BLT"
+          connection: "conical"
+          note: "Visible RC platform, conical connection."
+
+    FeedbackResponseExample:
+      value:
+        feedback_event_id: "99999999-9999-4999-8999-999999999999"
+        accepted: true
+
+    CaseListExample:
+      value:
+        items:
+          - case_id: "11111111-1111-4111-8111-111111111111"
+            created_at: "2026-05-16T14:02:00Z"
+            image_quality: acceptable
+            implant_count: 1
+            top_decision: review_required
+            top_prediction_label: "Osstem TSIII"
+          - case_id: "22222222-2222-4222-8222-222222222222"
+            created_at: "2026-05-16T14:05:00Z"
+            image_quality: warn
+            implant_count: 1
+            top_decision: unknown
+            top_prediction_label: "unknown"
+        next_cursor: null

@@ -13,7 +13,7 @@ authors = [{ name = "Implantic contributors" }]
 dependencies = [
   "fastapi>=0.115",
   "uvicorn[standard]>=0.30",
-  "pydantic>=2.7",
+  "pydantic[email]>=2.7",
   "pydantic-settings>=2.4",
   "sqlalchemy>=2.0",
   "psycopg[binary]>=3.2",
@@ -39,6 +39,8 @@ dev = [
   "openapi-python-client>=0.21",
   "datamodel-code-generator>=0.26",
   "freezegun>=1.5",
+  "jsonschema[format]>=4.23",
+  "referencing>=0.35",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -64,4 +66,4 @@ exclude = ["app/contract/generated"]
 [tool.pytest.ini_options]
 addopts = "-ra -q"
 testpaths = ["tests"]
-asyncio_mode = "auto"
+# asyncio_mode enabled once pytest-asyncio is installed (T1.1+).
