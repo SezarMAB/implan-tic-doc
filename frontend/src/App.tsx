@@ -4,6 +4,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { PocBanner } from "@/components/PocBanner";
 import { HomePage } from "@/pages/HomePage";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
+import { UploadPage } from "@/pages/UploadPage";
 
 function Layout() {
   return (
@@ -21,7 +22,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/upload" element={<PlaceholderPage title="Upload" taskId="T2.2" />} />
+        <Route path="/upload" element={<UploadPage />} />
         <Route path="/result/:caseId" element={<PlaceholderPage title="Result" taskId="T2.4" />} />
         <Route path="/history" element={<PlaceholderPage title="History" taskId="T2.6" />} />
         <Route path="*" element={<PlaceholderPage title="Not found" taskId="—" />} />
