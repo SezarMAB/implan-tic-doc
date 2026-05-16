@@ -1,0 +1,5 @@
+# The frozen API contract is sacred. Any change requires explicit human review.
+/shared/contract/   @human-reviewer
+
+# Decisions log — append-only, human-owned.
+/DECISIONS.md       @human-reviewer

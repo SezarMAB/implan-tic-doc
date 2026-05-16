@@ -1,0 +1,58 @@
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+.python-version
+
+# --- Node / frontend ---
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.log
+.npm/
+.pnpm-store/
+.yarn/
+
+# --- ML artifacts ---
+mlruns/
+ml/fixtures/out/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# --- Local env ---
+.env
+.env.*
+!.env.example
+*.local
+
+# --- Docker / infra ---
+*.pid
+*.sock
+postgres-data/
+.local/
+
+# --- Generated code (regenerated from contract) ---
+shared/contract/generated/
+backend/app/contract/generated/
+frontend/src/contract/generated/
