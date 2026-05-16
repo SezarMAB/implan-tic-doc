@@ -15,7 +15,6 @@ import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry
 
-
 # Maps the named example in `components.examples` to the schema it is supposed
 # to satisfy (one of `components.schemas`). This table is *deliberately* hand
 # written: it documents which example proves which schema and surfaces any
@@ -107,9 +106,7 @@ def test_examples_table_is_complete(contract: dict[str, Any]) -> None:
 
 
 @pytest.mark.parametrize("example_name,schema_name", sorted(EXAMPLE_TO_SCHEMA.items()))
-def test_example_validates(
-    contract: dict[str, Any], example_name: str, schema_name: str
-) -> None:
+def test_example_validates(contract: dict[str, Any], example_name: str, schema_name: str) -> None:
     """The §7 / T0.3 example payloads validate against their referenced schemas."""
 
     registry = _make_registry(contract)

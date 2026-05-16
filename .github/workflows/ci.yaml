@@ -1,0 +1,138 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+
+  # ---------------------------------------------------------------
+  # Frozen contract — runs the schema tripwire against openapi.yaml.
+  # Smallest job, fails fastest if the contract was edited wrongly.
+  # ---------------------------------------------------------------
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: install schema-test deps
+        run: pip install "pytest>=8.3" "jsonschema[format]>=4.23" "referencing>=0.35" pyyaml
+
+      - name: contract examples validate
+        working-directory: backend
+        run: pytest tests/test_contract_examples.py -q
+
+      - name: contract regenerates without diff (smoke)
+        run: |
+          pip install "datamodel-code-generator>=0.26" "pydantic[email]>=2.7"
+          python3 -m venv backend/.venv
+          backend/.venv/bin/pip install -U pip wheel
+          backend/.venv/bin/pip install "datamodel-code-generator>=0.26" "pydantic[email]>=2.7"
+          ./scripts/generate-contract.sh
+
+  # ---------------------------------------------------------------
+  # Backend — FastAPI + ruff + mypy + pytest.
+  # ---------------------------------------------------------------
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+
+      - name: install
+        run: |
+          python -m pip install -U pip wheel
+          pip install -e ".[dev]"
+
+      - name: lint
+        run: ruff check app tests
+
+      - name: format check
+        run: ruff format --check app tests
+
+      - name: typecheck
+        run: mypy app
+
+      - name: test
+        run: pytest -q
+
+  # ---------------------------------------------------------------
+  # Frontend — React + TS + ESLint + Vitest.
+  # ---------------------------------------------------------------
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: install
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+
+      - name: lint
+        run: npm run lint
+
+      - name: typecheck
+        run: npm run typecheck
+
+      - name: test
+        run: npm test
+
+  # ---------------------------------------------------------------
+  # ML — synthetic fixture generator package (no real-data deps).
+  # ---------------------------------------------------------------
+  ml:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: ml/pyproject.toml
+
+      - name: install
+        run: |
+          python -m pip install -U pip wheel
+          pip install -e ".[dev]"
+
+      - name: lint
+        run: ruff check fixtures tests
+
+      - name: test
+        run: pytest -q
+
+# Pre-commit hooks (.pre-commit-config.yaml) are available for local dev but
+# intentionally not gated in CI on the empty scaffold — each toolchain runs
+# its own lint/format check above. Re-introduce as a separate job once the
+# pre-commit set is stable.

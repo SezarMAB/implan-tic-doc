@@ -19,6 +19,9 @@ module.exports = {
     "dist",
     "node_modules",
     "src/contract/generated/**",
+    "*.config.js",
+    "*.config.cjs",
+    "*.config.ts",
   ],
   rules: {
     "react/react-in-jsx-scope": "off",
