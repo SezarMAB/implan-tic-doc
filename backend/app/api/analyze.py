@@ -25,8 +25,8 @@ router = APIRouter(tags=["analyze"])
 log = get_logger(__name__)
 
 
-_BANNER = "Research use only — not for clinical decisions."
-_IMPLANT_WARNING = "Research use only. Not for clinical decisions."
+_BANNER = "POC — not for clinical use, synthetic data only."
+_IMPLANT_WARNING = "POC — not for clinical use, synthetic data only."
 
 
 def _stub_response_dict(settings: Settings) -> dict[str, Any]:

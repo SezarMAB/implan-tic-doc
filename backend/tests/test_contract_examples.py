@@ -124,24 +124,26 @@ def test_safety_invariants_baked_in(contract: dict[str, Any]) -> None:
     """The contract itself must encode the non-negotiable safety invariants:
 
     * AnalyzeResponse.research_only is `const: true`.
-    * AnalyzeResponse.warning_banner is the exact research-only banner string.
+    * AnalyzeResponse.warning_banner is the exact POC banner string.
     * Implant.predictions has minItems == maxItems == 3 (top-3 invariant).
     * Implant.decision enum contains `unknown` (explicit unknown path).
-    * Implant.warning is the exact per-implant research-only string.
+    * Implant.warning is the exact per-implant POC banner string.
     * Implant.explanation requires `minLength: 1`.
     """
+
+    poc_banner = "POC — not for clinical use, synthetic data only."
 
     schemas = contract["components"]["schemas"]
 
     ar = schemas["AnalyzeResponse"]["properties"]
     assert ar["research_only"].get("const") is True
-    assert ar["warning_banner"]["const"] == "Research use only — not for clinical decisions."
+    assert ar["warning_banner"]["const"] == poc_banner
 
     implant = schemas["Implant"]["properties"]
     preds = implant["predictions"]
     assert preds["minItems"] == 3 and preds["maxItems"] == 3, "top-3 invariant lost"
     assert "unknown" in implant["decision"]["enum"], "unknown decision must remain"
-    assert implant["warning"]["const"] == "Research use only. Not for clinical decisions."
+    assert implant["warning"]["const"] == poc_banner
     assert implant["explanation"].get("minLength", 0) >= 1
 
     health = schemas["HealthResponse"]["properties"]

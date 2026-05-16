@@ -35,12 +35,13 @@ def test_analyze_returns_schema_valid_stub(client, auth_headers) -> None:
 
     # Safety invariants on the wire.
     assert body.research_only is True
-    assert body.warning_banner == "Research use only — not for clinical decisions."
+    poc_banner = "POC — not for clinical use, synthetic data only."
+    assert body.warning_banner == poc_banner
     assert len(body.implants) >= 1
     for implant in body.implants:
         # Top-3 cardinality is a fixed contract invariant.
         assert len(implant.predictions) == 3
-        assert implant.warning == "Research use only. Not for clinical decisions."
+        assert implant.warning == poc_banner
         # Decision is one of the contract enum values.
         assert implant.decision in {
             contract.Decision.confident,

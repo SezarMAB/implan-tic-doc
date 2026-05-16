@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Implantic API
-  version: 0.1.0
-  summary: Research-only dental implant recognition API (stub-first MVP).
+  version: 0.2.0
+  summary: Local-POC dental implant recognition API (stub-first, synthetic data only).
   description: |
     **Frozen contract.** Single source of truth for backend and frontend.
     Do not modify without explicit human review (halt-and-ask). Locks the
@@ -21,7 +21,7 @@ info:
       successful response — the research-only banner is part of the wire
       format, not just UI copy.
   contact:
-    name: Implantic research team
+    name: Implantic POC team
   license:
     name: MIT
     url: https://opensource.org/license/mit/
@@ -317,7 +317,7 @@ components:
           const: true
         warning_banner:
           type: string
-          const: "Research use only — not for clinical decisions."
+          const: "POC — not for clinical use, synthetic data only."
         implants:
           type: array
           items: { $ref: "#/components/schemas/Implant" }
@@ -375,7 +375,7 @@ components:
             MUST refuse to populate this from a free-text source.
         warning:
           type: string
-          const: "Research use only. Not for clinical decisions."
+          const: "POC — not for clinical use, synthetic data only."
 
     Prediction:
       type: object
@@ -557,7 +557,7 @@ components:
         status: ok
         image_quality: acceptable
         research_only: true
-        warning_banner: "Research use only — not for clinical decisions."
+        warning_banner: "POC — not for clinical use, synthetic data only."
         implants:
           - index: 0
             box: [120, 340, 210, 520]
@@ -572,7 +572,7 @@ components:
               component_refs: ["OST-FIX-TSIII-4012"]
               catalog_url: "/api/catalog/systems/osstem_tsiii"
             explanation: "Closest match: Osstem TSIII (moderate confidence). Connection family: internal hex. Research use only — verify against records."
-            warning: "Research use only. Not for clinical decisions."
+            warning: "POC — not for clinical use, synthetic data only."
         model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
         created_at: "2026-05-16T14:02:00Z"
 
@@ -583,7 +583,7 @@ components:
         status: ok
         image_quality: warn
         research_only: true
-        warning_banner: "Research use only — not for clinical decisions."
+        warning_banner: "POC — not for clinical use, synthetic data only."
         implants:
           - index: 0
             box: [200, 400, 260, 540]
@@ -597,7 +597,7 @@ components:
               look_alikes: []
               component_refs: []
             explanation: "Confidence is too low to suggest a system. Re-take with higher resolution and tighter crop. Research use only — verify against records."
-            warning: "Research use only. Not for clinical decisions."
+            warning: "POC — not for clinical use, synthetic data only."
         model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
         created_at: "2026-05-16T14:05:00Z"
 
@@ -608,7 +608,7 @@ components:
         status: ok
         image_quality: acceptable
         research_only: true
-        warning_banner: "Research use only — not for clinical decisions."
+        warning_banner: "POC — not for clinical use, synthetic data only."
         implants:
           - index: 0
             box: [80, 320, 170, 500]
@@ -623,7 +623,7 @@ components:
               component_refs: ["STR-BLT-RC-4810"]
               catalog_url: "/api/catalog/systems/straumann_blt"
             explanation: "Closest match: Straumann BLT (high confidence). Connection family: conical. Research use only — verify against records."
-            warning: "Research use only. Not for clinical decisions."
+            warning: "POC — not for clinical use, synthetic data only."
           - index: 1
             box: [240, 330, 330, 510]
             crop_url: "/api/cases/33333333-3333-4333-8333-333333333333/crops/1.png"
@@ -634,7 +634,7 @@ components:
             decision: review_required
             catalog: { look_alikes: ["Dentium Implantium"], component_refs: [] }
             explanation: "Closest match: Osstem TSIII (moderate confidence). Connection family: internal hex. Research use only — verify against records."
-            warning: "Research use only. Not for clinical decisions."
+            warning: "POC — not for clinical use, synthetic data only."
         model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
         created_at: "2026-05-16T14:07:00Z"
 
@@ -645,7 +645,7 @@ components:
         status: no_implants_detected
         image_quality: acceptable
         research_only: true
-        warning_banner: "Research use only — not for clinical decisions."
+        warning_banner: "POC — not for clinical use, synthetic data only."
         implants: []
         model_versions: { detector: yolo11-stub-v0, classifier: effnetv2-stub-v0, source: stub }
         created_at: "2026-05-16T14:09:00Z"
