@@ -59,7 +59,7 @@ export function ResultPage() {
 
       <section className="space-y-3" data-testid="implants">
         {data.implants.map((implant) => (
-          <ImplantCard key={implant.index} implant={implant} />
+          <ImplantCard key={implant.index} implant={implant} caseId={data.case_id} />
         ))}
       </section>
     </main>

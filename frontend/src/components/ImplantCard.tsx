@@ -2,11 +2,13 @@ import { useState } from "react";
 
 import { ConfidenceBar } from "@/components/ConfidenceBar";
 import { DecisionBadge } from "@/components/DecisionBadge";
+import { FeedbackControl } from "@/components/FeedbackControl";
 import { UnknownState } from "@/components/UnknownState";
 import type { Implant } from "@/contract/schemas";
 
 interface Props {
   implant: Implant;
+  caseId: string;
 }
 
 function CropImage({ src, alt }: { src: string; alt: string }) {
@@ -32,7 +34,7 @@ function CropImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function ImplantCard({ implant }: Props) {
+export function ImplantCard({ implant, caseId }: Props) {
   const isUnknown = implant.decision === "unknown";
   // Contract guarantees exactly 3 predictions; assert for the type-checker.
   const top = implant.predictions[0]!;
@@ -97,6 +99,8 @@ export function ImplantCard({ implant }: Props) {
           )}
         </div>
       </div>
+
+      <FeedbackControl caseId={caseId} implantIndex={implant.index} />
     </article>
   );
 }
