@@ -3,7 +3,7 @@ PIP ?= $(PY) -m pip
 VENV ?= .venv
 BIN := $(VENV)/bin
 
-.PHONY: install lint typecheck test fmt dev
+.PHONY: install lint typecheck test fmt dev seed migrate
 
 $(BIN)/activate:
 	$(PY) -m venv $(VENV)
@@ -24,6 +24,12 @@ test:
 fmt:
 	$(BIN)/ruff format app tests
 	$(BIN)/ruff check --fix app tests
+
+migrate:
+	$(BIN)/alembic upgrade head
+
+seed: migrate
+	$(BIN)/python -m app.db.seed
 
 dev:
 	$(BIN)/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
