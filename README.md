@@ -11,38 +11,41 @@
 
 Prerequisites: Python 3.11+, Node 20+. No accounts, no cloud, no API keys.
 
-### 1. Backend
+### One-shot
 
 ```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-make seed                # creates poc.db + seeds the 5-system catalog
-make dev                 # uvicorn on http://localhost:8000 (stub model)
+# first time only
+( cd backend  && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" )
+( cd ml       && python -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]" )
+( cd frontend && npm install )
+
+# then any time
+make up        # backend :8092, frontend :8093, fixtures auto-generated
+make logs      # tail backend + frontend logs
+make down      # stop both
 ```
 
-### 2. Synthetic fixtures (for the stub to recognise)
-
-```bash
-cd ml
-python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev]"
-make fixtures            # writes ml/fixtures/out/img_*.png + labels.json
-```
-
-### 3. Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev              # Vite on http://localhost:5173
-```
-
-Open <http://localhost:5173>, click **New analysis**, drag in any image from
+Open <http://127.0.0.1:8093>, click **New analysis**, drag in any image from
 `ml/fixtures/out/`, watch the in-browser quality gate run, click **Analyze**,
 see top-3 + decision + deterministic explanation, submit feedback.
 
-### 4. End-to-end smoke (Playwright)
+Ports are overridable: `IMPLANTIC_API_PORT=8094 IMPLANTIC_WEB_PORT=8095 make up`.
+
+### Step-by-step (without the helper)
+
+```bash
+cd backend  && source .venv/bin/activate && make seed && make dev     # :8000 default
+cd ml       && source .venv/bin/activate && make fixtures
+cd frontend && npm run dev                                            # :5173 default
+```
+
+### Docker Compose
+
+```bash
+docker compose -f infra/docker-compose.yaml up        # api :8092 + web :8093
+```
+
+### End-to-end smoke (Playwright)
 
 ```bash
 cd frontend
@@ -93,8 +96,12 @@ implantic/
 
 See `Implant-ID-Local-POC.md` for the full deferred list:
 real datasets, real GPU training, clinical/SME evaluation, cloud
-deployment, regulatory compliance. These belong to
-`Implant-ID-Manual-Tasks.md`.
+deployment, regulatory compliance.
+
+For the concrete how-to on the manual tasks (with vendor links, NHS
+HRA references, MHRA software-as-medical-device guidance, public
+dataset URLs, and DPIA templates), see **[NEXT_STEPS.md](NEXT_STEPS.md)**.
+The high-level off-ramp is `Implant-ID-Manual-Tasks.md`.
 
 ## Glossary of task tags
 

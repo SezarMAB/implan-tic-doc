@@ -1,0 +1,47 @@
+# POC Docker Compose — Option B in Implant-ID-Local-POC.md.
+# Two services + a named volume for the SQLite file.
+
+services:
+  api:
+    image: python:3.11-slim
+    working_dir: /app/backend
+    command:
+      - bash
+      - -c
+      - |
+        pip install --quiet -e ".[dev]" >/dev/null && \
+        cd /app/ml && pip install --quiet -e ".[dev]" >/dev/null && \
+        cd /app/backend && \
+        python -c "from app.db import seed_catalog, session_factory, create_engine_from_url, Base; from app.config import get_settings; s=get_settings(); e=create_engine_from_url(s.database_url); Base.metadata.create_all(e); f=session_factory(e);
+        with f() as sess: seed_catalog(sess); sess.commit()" && \
+        uvicorn app.main:app --host 0.0.0.0 --port 8092
+    environment:
+      IMPLANTIC_DATABASE_URL: "sqlite:////data/poc.db"
+      IMPLANTIC_FIXTURES_MANIFEST_PATH: "/app/ml/fixtures/out/labels.json"
+      IMPLANTIC_FIXTURES_DIR: "/app/ml/fixtures/out"
+      PYTHONPATH: "/app/ml"
+    ports:
+      - "8092:8092"
+    volumes:
+      - ../:/app:rw
+      - poc-data:/data
+
+  web:
+    image: node:20-bookworm-slim
+    working_dir: /app/frontend
+    command:
+      - bash
+      - -c
+      - |
+        npm install --no-audit --no-fund >/dev/null && \
+        IMPLANTIC_API_TARGET=http://api:8092 IMPLANTIC_DEV_PORT=8093 \
+        npm run dev -- --host 0.0.0.0 --strictPort
+    ports:
+      - "8093:8093"
+    depends_on:
+      - api
+    volumes:
+      - ../:/app:rw
+
+volumes:
+  poc-data:

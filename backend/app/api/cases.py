@@ -34,12 +34,15 @@ def _summary_for(case: Case, predictions: list[ImplantPrediction]) -> dict[str, 
 
     if predictions:
         first = predictions[0]
-        if first.predictions:
+        top_decision = first.decision
+        # Safety invariant: on the 'unknown' decision path the history
+        # row MUST NOT surface a prediction name — matches the contract
+        # example payload and the result-screen behaviour.
+        if top_decision == "unknown" or not first.predictions:
+            label = "unknown"
+        else:
             top = first.predictions[0]
             label = f"{top.get('manufacturer', '?')} {top.get('system', '?')}".strip()
-        else:
-            label = "unknown"
-        top_decision = first.decision
     else:
         label = "unknown"
         top_decision = "unknown"

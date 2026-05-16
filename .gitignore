@@ -65,3 +65,7 @@ frontend/blob-report/
 # --- POC SQLite files ---
 backend/poc.db
 backend/poc-e2e.db
+backend/poc-mcp.db
+
+# --- Playwright MCP browser artifacts ---
+.playwright-mcp/
