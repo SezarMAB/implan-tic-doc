@@ -16,7 +16,6 @@ from __future__ import annotations
 
 __all__ = ["POC_BANNER", "AnalysisOutcome", "run_analysis"]
 
-import hashlib
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any
@@ -38,6 +37,7 @@ from app.explanation import (
 )
 from app.gating import Gate, GatedPrediction, decide
 from app.inference.interface import InferenceSource, StubAnalysis, StubDetection
+from app.ingest import anonymise
 
 
 @dataclass(frozen=True)
@@ -45,10 +45,6 @@ class AnalysisOutcome:
     response: contract.AnalyzeResponse
     case_id: UUID
     content_hash: str
-
-
-def _sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
 
 
 def _decide_for(detection: StubDetection, gate: Gate) -> str:
@@ -187,11 +183,12 @@ def run_analysis(
     """End-to-end stub pipeline. Returns the contract response and
     persists the case + audit row in the same session."""
 
-    if not image_bytes:
-        raise ValueError("image_bytes must not be empty")
-
-    content_hash = _sha256(image_bytes)
-    analysis = inference_source.infer(image_bytes)
+    # T1.8: strip metadata first. Everything downstream sees the clean
+    # bytes, and the content hash refers to *that* image — no copy of the
+    # original upload exists past this line.
+    ingested = anonymise(image_bytes)
+    content_hash = ingested.content_hash
+    analysis = inference_source.infer(ingested.bytes)
     case_id = uuid4()
 
     gate = Gate(
