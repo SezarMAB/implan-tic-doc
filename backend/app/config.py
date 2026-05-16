@@ -48,6 +48,10 @@ class Settings(BaseSettings):
     max_image_bytes: int = 8 * 1024 * 1024  # 8 MiB.
     accepted_mime_types: tuple[str, ...] = ("image/png", "image/jpeg")
 
+    # Confidence + unknown gate (T1.6).
+    confidence_threshold: float = 0.60
+    margin_threshold: float = 0.10
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
