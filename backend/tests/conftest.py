@@ -2,17 +2,25 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
-
-from app.auth import create_token
-from app.config import Settings, get_settings
-from app.main import create_app
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+ML_ROOT = REPO_ROOT / "ml"
+# Make the ml/fixtures package importable everywhere — the stub
+# InferenceSource consumes it.
+if str(ML_ROOT) not in sys.path:
+    sys.path.insert(0, str(ML_ROOT))
+
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app.auth import create_token  # noqa: E402
+from app.config import Settings, get_settings  # noqa: E402
+from app.main import create_app  # noqa: E402
+
 CONTRACT_PATH = REPO_ROOT / "shared" / "contract" / "openapi.yaml"
 
 

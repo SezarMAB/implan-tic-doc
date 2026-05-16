@@ -7,6 +7,7 @@ production (`JWT_SECRET` in particular — the default is unsafe).
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -45,6 +46,13 @@ class Settings(BaseSettings):
     # Stub model version strings surfaced to the UI for transparency.
     stub_detector_version: str = "yolo11-stub-v0"
     stub_classifier_version: str = "effnetv2-stub-v0"
+
+    # Synthetic fixture set used by the stub InferenceSource (T1.3). Falls
+    # back to a placeholder in-memory manifest if the file is missing.
+    fixtures_manifest_path: Path = (
+        Path(__file__).resolve().parents[2] / "ml" / "fixtures" / "out" / "labels.json"
+    )
+    fixtures_dir: Path = Path(__file__).resolve().parents[2] / "ml" / "fixtures" / "out"
 
     # Image ingest limits.
     max_image_bytes: int = 8 * 1024 * 1024  # 8 MiB.

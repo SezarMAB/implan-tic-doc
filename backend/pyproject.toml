@@ -15,6 +15,7 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "pydantic[email]>=2.7",
   "pydantic-settings>=2.4",
+  "numpy>=1.26",
   "sqlalchemy>=2.0",
   "psycopg[binary]>=3.2",
   "alembic>=1.13",
@@ -66,6 +67,10 @@ python_version = "3.11"
 strict = true
 warn_unused_ignores = true
 exclude = ["app/contract/generated"]
+
+[[tool.mypy.overrides]]
+module = ["fixtures.*", "PIL", "PIL.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 addopts = "-ra -q"
