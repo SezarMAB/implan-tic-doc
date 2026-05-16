@@ -22,6 +22,9 @@ module.exports = {
     "*.config.js",
     "*.config.cjs",
     "*.config.ts",
+    "e2e/**",
+    "playwright-report/**",
+    "test-results/**",
   ],
   rules: {
     "react/react-in-jsx-scope": "off",

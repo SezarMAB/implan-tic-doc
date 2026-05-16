@@ -56,3 +56,12 @@ postgres-data/
 shared/contract/generated/
 backend/app/contract/generated/
 frontend/src/contract/generated/
+
+# --- Playwright artifacts ---
+frontend/playwright-report/
+frontend/test-results/
+frontend/blob-report/
+
+# --- POC SQLite files ---
+backend/poc.db
+backend/poc-e2e.db

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "seed": 42,
+  "image_width": 512,
+  "image_height": 768,
+  "classes": [
+    {
+      "id": "stub_a",
+      "manufacturer": "Stub Manufacturer A",
+      "system": "Stub System A",
+      "connection": "internal hex"
+    },
+    {
+      "id": "stub_b",
+      "manufacturer": "Stub Manufacturer A",
+      "system": "Stub System B",
+      "connection": "internal hex"
+    },
+    {
+      "id": "stub_c",
+      "manufacturer": "Stub Manufacturer B",
+      "system": "Stub System C",
+      "connection": "conical"
+    },
+    {
+      "id": "stub_d",
+      "manufacturer": "Stub Manufacturer B",
+      "system": "Stub System D",
+      "connection": "external hex"
+    },
+    {
+      "id": "stub_e",
+      "manufacturer": "Stub Manufacturer C",
+      "system": "Stub System E",
+      "connection": "conical"
+    }
+  ],
+  "items": [
+    {
+      "filename": "img_0000.png",
+      "class_ids": [
+        "stub_a"
+      ],
+      "boxes": [
+        [
+          224,
+          282,
+          288,
+          600
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    },
+    {
+      "filename": "img_0001.png",
+      "class_ids": [
+        "stub_b"
+      ],
+      "boxes": [
+        [
+          230,
+          204,
+          282,
+          502
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    },
+    {
+      "filename": "img_0002.png",
+      "class_ids": [
+        "stub_c"
+      ],
+      "boxes": [
+        [
+          226,
+          246,
+          286,
+          536
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    },
+    {
+      "filename": "img_0003.png",
+      "class_ids": [
+        "stub_d"
+      ],
+      "boxes": [
+        [
+          218,
+          276,
+          294,
+          586
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    },
+    {
+      "filename": "img_0004.png",
+      "class_ids": [
+        "stub_e"
+      ],
+      "boxes": [
+        [
+          232,
+          251,
+          280,
+          563
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    },
+    {
+      "filename": "img_0005.png",
+      "class_ids": [
+        "stub_a"
+      ],
+      "boxes": [
+        [
+          224,
+          191,
+          288,
+          525
+        ]
+      ],
+      "size": [
+        512,
+        768
+      ]
+    }
+  ]
+}
