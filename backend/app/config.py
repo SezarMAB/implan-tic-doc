@@ -1,7 +1,7 @@
 """Runtime configuration loaded from environment / .env.
 
-Self-hosted only. Defaults are research-friendly but must be overridden in
-production (`JWT_SECRET` in particular — the default is unsafe).
+POC build: SQLite single-file DB, no auth, localhost only. Cloud / auth /
+access-list settings deliberately absent (see DECISIONS.md D0.1).
 """
 
 from __future__ import annotations
@@ -12,6 +12,8 @@ from pathlib import Path
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -21,26 +23,12 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    version: str = "0.1.0"
+    version: str = "0.2.0"
 
-    # Same-origin SPA proxy in development; tighten to host(s) in production.
+    # Local Vite dev server is the only allowed origin in the POC.
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
-    # JWT — short-lived bearer tokens, access-list gated.
-    jwt_secret: str = Field(default="dev-only-do-not-use-in-production-CHANGE-ME")
-    jwt_algorithm: str = "HS256"
-    jwt_ttl_seconds: int = 900  # 15 minutes.
-
-    # Access list — list of emails allowed to log in. Maps to research-pilot
-    # participants. Empty list = nobody can log in (fail closed).
-    access_list: list[str] = Field(
-        default_factory=lambda: [
-            "researcher@example.org",
-            "reviewer@example.org",
-        ]
-    )
-
-    # Inference backend selector — "stub" until T3.6 lands.
+    # Inference backend selector — 'stub' until T3.6 lands.
     inference_source: str = "stub"
 
     # Stub model version strings surfaced to the UI for transparency.
@@ -49,10 +37,12 @@ class Settings(BaseSettings):
 
     # Synthetic fixture set used by the stub InferenceSource (T1.3). Falls
     # back to a placeholder in-memory manifest if the file is missing.
-    fixtures_manifest_path: Path = (
-        Path(__file__).resolve().parents[2] / "ml" / "fixtures" / "out" / "labels.json"
-    )
-    fixtures_dir: Path = Path(__file__).resolve().parents[2] / "ml" / "fixtures" / "out"
+    fixtures_manifest_path: Path = REPO_ROOT / "ml" / "fixtures" / "out" / "labels.json"
+    fixtures_dir: Path = REPO_ROOT / "ml" / "fixtures" / "out"
+
+    # SQLite POC DB file. Cross-dialect SQLAlchemy URL so a future MVP can
+    # swap to PostgreSQL by overriding IMPLANTIC_DATABASE_URL.
+    database_url: str = f"sqlite:///{REPO_ROOT / 'backend' / 'poc.db'}"
 
     # Image ingest limits.
     max_image_bytes: int = 8 * 1024 * 1024  # 8 MiB.

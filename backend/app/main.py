@@ -1,8 +1,12 @@
-"""FastAPI application factory.
+"""FastAPI application factory (POC build).
 
-Mounts routers under `/api`, configures CORS for the same-origin SPA, and
-wires structured logging. Errors raised by route handlers are serialised into
-the contract's `Error` shape.
+Mounts unauthenticated routers under `/api`, configures CORS for the local
+Vite dev server, wires structured logging. Errors raised by route handlers
+are serialised into the contract's `Error` shape.
+
+POC posture: no auth, single user, localhost only. The `/auth/login` shape
+remains in `shared/contract/openapi.yaml` as reserved for a future MVP
+build; the POC backend deliberately does not mount it.
 """
 
 from __future__ import annotations
@@ -14,7 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import analyze, auth, cases, feedback, health
+from app.api import analyze, cases, feedback, health
 from app.config import Settings, get_settings
 from app.logging import configure_logging, get_logger
 
@@ -46,11 +50,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
-        allow_headers=["Authorization", "Content-Type"],
+        allow_headers=["Content-Type"],
     )
 
     app.include_router(health.router, prefix="/api")
-    app.include_router(auth.router, prefix="/api")
     app.include_router(analyze.router, prefix="/api")
     app.include_router(feedback.router, prefix="/api")
     app.include_router(cases.router, prefix="/api")

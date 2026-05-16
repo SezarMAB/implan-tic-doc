@@ -1,4 +1,4 @@
-"""T1.1 /analyze — schema-valid stub response, auth-gated, MIME/size checks."""
+"""T1.1 (POC) /analyze — schema-valid stub response, MIME / size checks."""
 
 from __future__ import annotations
 
@@ -16,19 +16,10 @@ def _png_bytes() -> bytes:
     )
 
 
-def test_analyze_requires_auth(client) -> None:
+def test_analyze_returns_schema_valid_stub(client) -> None:
     resp = client.post(
         "/api/analyze",
         files={"image": ("x.png", io.BytesIO(_png_bytes()), "image/png")},
-    )
-    assert resp.status_code == 401
-
-
-def test_analyze_returns_schema_valid_stub(client, auth_headers) -> None:
-    resp = client.post(
-        "/api/analyze",
-        files={"image": ("x.png", io.BytesIO(_png_bytes()), "image/png")},
-        headers=auth_headers,
     )
     assert resp.status_code == 200, resp.text
     body = contract.AnalyzeResponse.model_validate(resp.json())
@@ -51,44 +42,40 @@ def test_analyze_returns_schema_valid_stub(client, auth_headers) -> None:
         assert implant.explanation  # non-empty per contract.
 
 
-def test_analyze_rejects_bad_mime(client, auth_headers) -> None:
+def test_analyze_rejects_bad_mime(client) -> None:
     resp = client.post(
         "/api/analyze",
         files={"image": ("x.gif", io.BytesIO(_png_bytes()), "image/gif")},
-        headers=auth_headers,
     )
     assert resp.status_code == 415
     assert resp.json()["error"] == "unsupported_media_type"
 
 
-def test_analyze_rejects_empty(client, auth_headers) -> None:
+def test_analyze_rejects_empty(client) -> None:
     resp = client.post(
         "/api/analyze",
         files={"image": ("x.png", io.BytesIO(b""), "image/png")},
-        headers=auth_headers,
     )
     assert resp.status_code == 400
     assert resp.json()["error"] == "empty_image"
 
 
-def test_analyze_rejects_oversized(client, auth_headers, settings) -> None:
+def test_analyze_rejects_oversized(client, settings) -> None:
     too_big = b"\x00" * (settings.max_image_bytes + 1)
     resp = client.post(
         "/api/analyze",
         files={"image": ("big.png", io.BytesIO(too_big), "image/png")},
-        headers=auth_headers,
     )
     assert resp.status_code == 413
     assert resp.json()["error"] == "payload_too_large"
 
 
-def test_analyze_returns_unique_case_ids(client, auth_headers) -> None:
+def test_analyze_returns_unique_case_ids(client) -> None:
     ids = set()
     for _ in range(3):
         resp = client.post(
             "/api/analyze",
             files={"image": ("x.png", io.BytesIO(_png_bytes()), "image/png")},
-            headers=auth_headers,
         )
         assert resp.status_code == 200
         ids.add(resp.json()["case_id"])

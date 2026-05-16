@@ -1,10 +1,9 @@
 """POST /analyze — accepts a radiograph upload, returns ranked top-3 stub
 predictions.
 
-T1.1 wiring: the route returns a schema-valid fixed stub response so the
-endpoint is reachable end-to-end while T1.3 (real stub InferenceSource) and
-T1.7 (full pipeline) are built. The stub case_id and timestamps are still
-unique per call so client behaviour is exercised realistically.
+POC wiring: no auth. The route still returns a schema-valid fixed stub
+response so the endpoint is reachable end-to-end while T1.7 wires the
+real pipeline (stub InferenceSource → gate → templates → persistence).
 """
 
 from __future__ import annotations
@@ -16,8 +15,6 @@ from uuid import uuid4
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 
 from app import contract
-from app.auth import require_authenticated
-from app.auth.dependencies import AuthedUser
 from app.config import Settings, get_settings
 from app.logging import get_logger
 
@@ -30,11 +27,10 @@ _IMPLANT_WARNING = "POC — not for clinical use, synthetic data only."
 
 
 def _stub_response_dict(settings: Settings) -> dict[str, Any]:
-    """Schema-valid 'unknown' stub payload, built as a dict so the strict
+    """Schema-valid 'unknown' stub payload built as a dict so the strict
     literal types on the generated models do not fight Python's defaults.
 
-    T1.3 replaces this with deterministic fixture-derived predictions;
-    T1.7 wires the full pipeline.
+    T1.7 replaces this with real-pipeline output via the InferenceSource.
     """
 
     case_id = uuid4()
@@ -73,7 +69,8 @@ def _stub_response_dict(settings: Settings) -> dict[str, Any]:
                 "catalog": {"look_alikes": [], "component_refs": []},
                 "explanation": (
                     "Confidence is too low to suggest a system. Re-take with higher "
-                    "resolution and tighter crop. Research use only — verify against records."
+                    "resolution and tighter crop. POC — not for clinical use, "
+                    "synthetic data only."
                 ),
                 "warning": _IMPLANT_WARNING,
             }
@@ -95,7 +92,6 @@ def _stub_response_dict(settings: Settings) -> dict[str, Any]:
 async def analyze(
     image: UploadFile = File(..., description="PNG or JPEG radiograph image."),
     client_hints: str | None = Form(default=None),
-    _user: AuthedUser = Depends(require_authenticated),
     settings: Settings = Depends(get_settings),
 ) -> contract.AnalyzeResponse:
     del client_hints  # consumed in T1.7

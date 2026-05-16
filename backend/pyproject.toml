@@ -22,9 +22,6 @@ dependencies = [
   "python-multipart>=0.0.9",
   "pillow>=10.4",
   "structlog>=24.4",
-  "pyjwt>=2.9",
-  "passlib[bcrypt]>=1.7",
-  "python-jose>=3.3",
   "httpx>=0.27",
   "pyyaml>=6.0",
 ]

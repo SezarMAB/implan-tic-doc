@@ -17,7 +17,6 @@ if str(ML_ROOT) not in sys.path:
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from app.auth import create_token  # noqa: E402
 from app.config import Settings, get_settings  # noqa: E402
 from app.main import create_app  # noqa: E402
 
@@ -30,13 +29,10 @@ def contract_path() -> Path:
 
 
 @pytest.fixture
-def settings() -> Settings:
+def settings(tmp_path: Path) -> Settings:
     return Settings(
-        # 32+ bytes — silences PyJWT's InsecureKeyLengthWarning.
-        jwt_secret="unit-test-secret-with-32-plus-bytes-of-entropy",
-        jwt_ttl_seconds=300,
-        access_list=["allowed@example.org", "MIXED@Example.org"],
         cors_origins=["http://localhost:5173"],
+        database_url=f"sqlite:///{tmp_path / 'poc.db'}",
     )
 
 
@@ -47,14 +43,3 @@ def client(settings: Settings) -> Iterator[TestClient]:
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
-
-
-@pytest.fixture
-def access_token(settings: Settings) -> str:
-    token, _ttl = create_token("allowed@example.org", settings)
-    return token
-
-
-@pytest.fixture
-def auth_headers(access_token: str) -> dict[str, str]:
-    return {"Authorization": f"Bearer {access_token}"}
