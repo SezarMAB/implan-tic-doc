@@ -1,0 +1,20 @@
+{
+  "manufacturer": "JDentalCare",
+  "manufacturer_slug": "jdentalcare",
+  "sources": [
+    {
+      "source_id": "jdentalcare_catalog",
+      "file_name": "catalog.pdf",
+      "file_path": "../../implant-catalogs/jdentalcare/catalog.pdf",
+      "document_title": "JDEvolution Product Catalogue",
+      "document_type": "product_catalog",
+      "language": "en",
+      "year": null,
+      "page_count": 8,
+      "source_url": "https://jdentalcare.com/public/Cataloghi/EN/JDEvolution_Product-Catalogue.pdf",
+      "download_date": "2026-05-21",
+      "processed": true,
+      "notes": "JDentalCare (Italy). 8-page product catalogue covering the JDEvolution implant system (single conical + internal hexagon prosthetic connection) and its full prosthetic/surgical component range. Pages 1-3 are visual/technical (features, product specifications dimension table, drilling protocols). Pages 4-8 are ordering lists (article codes). No publication year printed in extracted text."
+    }
+  ]
+}

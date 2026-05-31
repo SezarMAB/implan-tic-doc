@@ -1,0 +1,140 @@
+{
+  "manufacturer": "JDentalCare",
+  "manufacturer_slug": "jdentalcare",
+  "implants": [
+    {
+      "id": "jdentalcare_jdevolution",
+      "manufacturer": "JDentalCare",
+      "brand": "JDentalCare",
+      "system": "JDEvolution",
+      "product_line": "JDEvolution",
+      "implant_name": "JDEvolution Implant",
+      "implant_variant": "JDEvolution (size matrix Ø3.7-6.0)",
+      "article_number": null,
+      "article_number_note": "One article number per diameter x length. Machined surface codes are EV{DD}{LLL} (e.g. EV37080 = Ø3.7 L8, EV43100 = Ø4.3 L10, EV50130 = Ø5.0 L13, EV60150 = Ø6.0 L15). SLA-surface variants use the same code with a trailing dot, e.g. EV37080. = Ø3.7 L8 SLA.",
+
+      "implant_level": "bone_level",
+      "body_shape": "tapered",
+      "apex_shape": "apical_cutting_blades",
+      "neck_design": "anatomic_coronal_collar",
+      "collar_design": "anatomic coronal collar (reduces crestal stress, maximizes bone volume around neck)",
+      "micro_thread": null,
+
+      "connection_type": "JDEvolution single prosthetic connection",
+      "connection_geometry": "Dual-system conical connection with internal hexagonal index; built-in platform switching; sealed connection (manufacturer states no detectable microgaps at the implant-abutment hexagonal connection)",
+      "internal_connection": true,
+      "platform": "JDEvolution",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "JDEvolution",
+      "indexing": "internal_hexagonal_indexed",
+      "platform_switching": true,
+      "single_prosthetic_platform": true,
+
+      "surface_type": "Machined or SLA",
+      "surface_treatment": "SLA (sandblasted, large-grit, acid-etched) available as a separate surface variant",
+      "material": "Titanium",
+      "titanium_grade": null,
+      "thread_type": "self-cutting",
+      "thread_profile": "expanding tapered inner body; self-cutting capacity in both directions",
+      "thread_pitch_mm": null,
+      "self_tapping": true,
+      "self_drilling": null,
+      "cutting_flutes": "apical cutting blades",
+
+      "diameter_mm": null,
+      "length_mm": null,
+      "available_diameters_mm": [3.7, 4.3, 5.0, 6.0],
+      "available_lengths_mm": [6.0, 8.0, 10.0, 11.5, 13.0, 15.0, 18.0],
+      "length_availability_note": "Ø3.7 lengths: 8, 10, 11.5, 13, 15, 18 (no 6mm machined). Ø4.3 lengths: 6, 8, 10, 11.5, 13, 15, 18. Ø5.0 lengths: 6, 8, 10, 11.5, 13, 15 (no 18). Ø6.0 lengths: 6, 8, 10, 11.5, 13, 15 (no 18).",
+
+      "dimension_table_mm": {
+        "note": "From PRODUCT SPECIFICATIONS table (page 2). Columns: implant diameter, tip diameter (two values = coronal/apical taper readings), platform diameter, abutment interface diameter.",
+        "rows": [
+          {"implant_diameter": 3.7, "tip_diameter": [2.8, 2.4], "platform_diameter": 3.7, "abutment_interface": 3.4},
+          {"implant_diameter": 4.3, "tip_diameter": [3.6, 2.6], "platform_diameter": 4.0, "abutment_interface": 3.4},
+          {"implant_diameter": 5.0, "tip_diameter": [4.8, 3.4, 3.2], "platform_diameter": 4.8, "abutment_interface": 3.4},
+          {"implant_diameter": 6.0, "tip_diameter": [5.0, 4.4, 4.0, 3.4], "platform_diameter": 5.0, "abutment_interface": 3.4}
+        ]
+      },
+
+      "indications": ["healed bone", "post-extractive sites"],
+      "bone_quality_recommendations": ["soft bone", "medium-dense bone"],
+      "drilling_protocol_reference": "Drilling protocols table on page 3 gives drill sequences per implant diameter for healed vs post-extractive bone and soft vs medium-dense bone, separately for maxilla and mandible.",
+
+      "compatible_components": {
+        "abutments": ["GP Abutment", "Anatomic Abutment", "Angulated Anatomic Abutment", "Wax-Up Abutment", "Cobalt-Chrome Abutment", "Gold Abutment", "Conical Abutment family (straight/tissue/angulated)", "Rapid Abutment", "Pre-milled Abutment Blank"],
+        "ti_bases": ["EVTIBC / EVTIBNEC TiBase H0.5", "EVTIB15C / EVTIB15NEC TiBase H1.5", "EVTIB30C / EVTIB30NEC TiBase H3.0", "EVA139C / EVCATIBC TiBase for Conical Abutment H5.0"],
+        "scan_bodies": ["EVSBCEC ScanBody Engaging", "EVCASBCEC ScanBody Conical Abutment", "EVSCPC ScanPost", "JDSCGIOS Full Arch Tracer family"],
+        "healing_abutments": ["EVHA* Healing Abutment (Ø4.0/5.0/6.0/7.5)", "EVHB* Healing Abutment Bicomponent (Ø5.0/6.0)"],
+        "cover_screws": ["EVCS Cover Screw", "EVCS6 Cover Screw Ø6.0"],
+        "impression_posts": ["EVICOT* Impression Coping Open Tray (Ø4.0/5.0/6.0)", "EVICCT* Impression Coping Closed Tray (Ø5.0/6.0)"],
+        "analogs": ["EVAN Implant Replica", "EVANCN Implant Replica CAD CAM New", "EVCAAR / EVCAARCN Conical Abutment Replica"],
+        "multi_unit_abutments": ["Conical Abutment line functions as the multi-unit/screw-retained platform"],
+        "temporary_abutments": ["EVTAEC / EVTANEC Temporary Abutment", "EVIT15C Immediate Temporary Abutment", "EVCATANEC Temporary Abutment for Conical Abutment"],
+        "screws": ["EVS Prosthetic Screw", "EVSA Prosthetic Screw Angulated", "EVCAPS Prosthetic Screw Conical Abutment", "EVS110/111/112 Conical Abutment Direct screws"],
+        "crowns_or_restorations": ["single crown", "screw-retained crown", "bridge", "full-arch (via conical abutment)"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "Manufacturer markets a single prosthetic connection for all diameters, reducing inventory. Complete selection of temporary and final abutments for various heights and emergence profiles. Component list extracted from ordering pages 5-8.",
+
+      "identification_features": {
+        "xray_visible_features": ["tapered body with progressive thread", "internal conical + hexagonal connection chamber"],
+        "visual_features": ["anatomic coronal collar", "expanding tapered inner body", "apical cutting blades", "internal hexagon visible at platform"],
+        "distinguishing_features": ["single internal hexagonal conical connection shared across all four diameters", "platform diameter narrower than implant diameter (platform switching)"],
+        "similar_to": [],
+        "not_to_confuse_with": []
+      },
+
+      "images": {
+        "implant_main": "images/implants/jdentalcare_jdevolution/main.png",
+        "implant_side_view": null,
+        "technical_drawing": "images/implants/jdentalcare_jdevolution/technical_drawing.png",
+        "xray_example": null,
+        "catalog_crops": [
+          "images/implants/jdentalcare_jdevolution/catalog_crop_001.png",
+          "images/implants/jdentalcare_jdevolution/catalog_crop_002.png"
+        ]
+      },
+
+      "source_references": [
+        {
+          "source_id": "jdentalcare_catalog",
+          "file_name": "catalog.pdf",
+          "page": 2,
+          "section": "PRODUCT SPECIFICATIONS / SINGLE PROSTHETIC CONNECTION",
+          "evidence_type": "table",
+          "source_quote": "The JDEvolution dental implants are available in the diameters and lengths shown in the following table ... Single prosthetic connection for all diameters; Dual system conical connection internal hexagonal; Built-in platform switching."
+        },
+        {
+          "source_id": "jdentalcare_catalog",
+          "file_name": "catalog.pdf",
+          "page": 4,
+          "section": "PRODUCT CATALOGUE - Implants / Implants SLA Surface Treatment",
+          "evidence_type": "ordering_list",
+          "source_quote": "EV37080 JDEvolution Ø 3.7 L 8 ... EV60150 JDEvolution Ø 6.0 L 15; EV37080. JDEvolution Ø 3.7 L 8 SLA ..."
+        },
+        {
+          "source_id": "jdentalcare_catalog",
+          "file_name": "catalog.pdf",
+          "page": 1,
+          "section": "JD EVOLUTION cover - hexagonal connection",
+          "evidence_type": "image",
+          "source_quote": "hexagonal connection"
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.9,
+        "dimensions": 0.95,
+        "connection": 0.9,
+        "surface": 0.85,
+        "compatibility": 0.8,
+        "images": 0.9
+      },
+
+      "notes": "Catalogue presents JDEvolution as a single implant family across Ø3.7/4.3/5.0/6.0 with one shared prosthetic connection, so modelled as one record with available_diameters/lengths arrays rather than per-SKU objects (matches Neodent Helix GM reference style). Pages 3 reference a 'JDEvolution Plus' short-implant subline (L6/L8) and codes JDDICS4D/EVDICS6 in the drilling-protocol margin, but no dedicated ordering rows or full specs for Plus appear in this catalogue text - see needs-manual-review.",
+      "last_updated": "2026-05-21"
+    }
+  ]
+}

@@ -70,5 +70,10 @@ backend/poc-mcp.db
 # --- Playwright MCP browser artifacts ---
 .playwright-mcp/
 
-# nested repo with large copyrighted catalogs — tracked in its own git remote
-docs/
+# docs/: track the structured dataset + prompts/tools, but NOT the heavy
+# copyrighted brochure PDFs, nor the preserved nested git repo.
+docs/.git-disabled/
+docs/.claude/
+docs/**/.DS_Store
+docs/implant-catalogs/**/*.pdf
+docs/implant-catalogs/**/*.html

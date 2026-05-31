@@ -1,0 +1,53 @@
+{
+  "dataset_name": "Dental Implant Brochure Extraction Dataset — Compatibility Index",
+  "created_at": "2026-05-31",
+  "schema": "universal_v2",
+  "manufacturers": [
+    {
+      "manufacturer": "Neoss",
+      "manufacturer_slug": "neoss",
+      "compatibility_edges_json": "neoss/compatibility_edges.json",
+      "compatibility_matrix_json": "neoss/compatibility_matrix.json",
+      "edge_count": 1235,
+      "group_count": 4,
+      "platforms": [
+        "SP",
+        "NP",
+        "Multi-Unit",
+        "Access"
+      ],
+      "connection": "Single Neoss internal conical connection across the range",
+      "groups": [
+        {
+          "id": "neoss_sp_group",
+          "platform": "SP",
+          "implant_ids": [
+            "neoss_proactive_edge_implant_sp",
+            "neoss_proactive_tapered_implant_sp",
+            "neoss_proactive_wide_implant_sp",
+            "neoss_proactive_sinus_implant_sp",
+            "neoss_proactive_straight_implant_sp"
+          ]
+        },
+        {
+          "id": "neoss_np_group",
+          "platform": "NP",
+          "implant_ids": [
+            "neoss_proactive_straight_implant_np"
+          ]
+        },
+        {
+          "id": "neoss_multi_unit_group",
+          "platform": "Multi-Unit",
+          "implant_ids": []
+        },
+        {
+          "id": "neoss_access_group",
+          "platform": "Access",
+          "implant_ids": []
+        }
+      ]
+    }
+  ],
+  "notes": "Only neoss carries the universal_v2 compatibility graph. Pilot manufacturers use per-folder compatibility_matrix.json."
+}

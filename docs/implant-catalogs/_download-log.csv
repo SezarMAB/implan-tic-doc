@@ -1,0 +1,70 @@
+slug,name,type,url,status
+straumann,"Straumann",html,https://www.straumann.com/en/dental-professionals/services/resource-center/catalogs.html,link-only
+nobel-biocare,"Nobel Biocare",pdf,https://www.nobelbiocare.com/sites/g/files/wdvifx201/files/89351Catalog2024_Aug28.pdf,fail-200-notpdf
+dentsply-astra-tech,"Dentsply Sirona Astra Tech",pdf,https://assets.dentsplysirona.com/flagship/en/explore/implantology/implant-systems/astra-tech-implant-system-ev/documents/documents/IMP-Product%20catalog%20Astra%20Tech%20Implant%20System%20EV_32671941-USX-2003.pdf,ok-200
+zimvie,"ZimVie Zimmer Biomet",html,https://www.zimvie.com/en/dental/dental-implant-systems.html,link-only
+neodent,"Neodent",pdf,https://www.straumann.com/content/dam/media-center/neodent/en/documents/catalog/product-catalog/103_neodent_gm_catalogue_en_eU_lr.pdf,fail-403-notpdf
+anthogyr,"Anthogyr",pdf,https://www.straumann.com/content/dam/media-center/anthogyr/en/documents/catalog/EN_C199_Product-catalog-Axiom_LR.pdf,fail-403-notpdf
+medentika,"Medentika",html,https://www.straumann.com/medentika/en/dental-professionals/downloads/catalogs.html,link-only
+camlog,"Camlog",html,https://www.camlog.com/en/service/media-center/documentation/catalogs-and-brochures-conelog,link-only
+biohorizons,"BioHorizons",html,https://www.biohorizons.com/Products/Index,link-only
+implant-direct,"Implant Direct",html,https://www.implantdirect.com/en-us/id-documents,link-only
+mis-implants,"MIS Implants",html,https://www.mis-implants.com/education/learn-online/printed-materials,link-only
+alpha-bio-tec,"Alpha-Bio Tec",html,https://alpha-bio.net/en-int/catalogs,link-only
+adin,"Adin",pdf,https://www.adin-implants.com/wp-content/uploads/2025/03/Adin-Product-Catalog-09.pdf,ok-200
+ab-dental,"AB Dental",html,https://ab-dent.com/products-catalog/,link-only
+southern-implants,"Southern Implants",html,https://southernimplants.com/media-center/catalogs-brochures/,link-only
+bicon,"Bicon",html,https://www.bicon.com/downloads/d_catalogs.html,link-only
+bego,"BEGO Implant Systems",html,https://www.bego.com/media-library/catalogs-brochures/,link-only
+thommen-medical,"Thommen Medical",html,https://www.thommenmedical.com/us-en/dental-professionals/catalogue/product-catalogue,link-only
+megagen,"MegaGen",pdf,https://imegagen.com/wp-content/uploads/2019/08/AnyRidge_engweb.pdf,ok-200
+osstem,"Osstem",html,https://www.osstem.de/downloads.php,link-only
+hiossen,"Hiossen",html,https://hiossen.com/download/documents/,link-only
+dentium,"Dentium",html,https://www.dentiumusa.com/education-resources/catalog-manual,link-only
+dio-implant,"DIO Implant",html,https://www.dioimplant.com/support/downloadcenter/list,link-only
+neobiotech,"Neobiotech",html,https://neobiotech.com/products-sub/cmi,link-only
+cowellmedi,"Cowellmedi",pdf,https://www.cowellmedi.com/upload/COWELL%20Implant%20Solution_V.32_Eng_LR.pdf,ok-200
+keystone-dental,"Keystone Dental",html,https://keystonedental.com/collections/2025-print-materials,link-only
+blue-sky-bio,"Blue Sky Bio",pdf,https://blueskybio.com/caffeine/uploads/files/documents/BS-LS-IFU-05-Att%20Ver%203.pdf,ok-200
+tri-dental-implants,"TRI Dental Implants",pdf,https://www.tri-implants.com/download/2025-05-tri_-matrix-catalog-eu-01_web.pdf,ok-200
+tbr-dental,"TBR Dental",html,https://pdf.medicalexpo.com/pdf/tbr-implants-group-74246.html,link-only
+sgs-dental,"SGS Dental",html,https://sgs-dental.com/downloads-9/,link-only
+sds-swiss-dental-solutions,"SDS Swiss Dental Solutions",html,https://www.swissdentalsolutions.com/us/documents,link-only
+implantswiss,"ImplantSwiss",html,https://www.implantswiss.com/media,link-only
+sweden-martina,"Sweden & Martina",html,https://pdf.medicalexpo.com/pdf/sweden-martina/zygma/103037-271726.html,link-only
+bb-dental,"B&B Dental",html,https://bebdental.it/en/pro/dental-implants/dura-vit-3p/,link-only
+btk-dental,"BTK Dental",pdf,https://www.btk.dental/wp-content/uploads/2021/09/IS-MANUAL-ENG-.pdf,fail-000-notpdf
+leone,"Leone",pdf,https://www.leone.it/english/services/download/XCN-Implantology-product-catalogue-2022.pdf,ok-200
+geass-iess,"GEASS IESS",pdf,https://www.geass.it/files/pdf/impianti%20laser/omny/omny%20classics%20catalogue%20and%20manual_en.pdf,fail-000-notpdf
+neoss,"Neoss",html,https://www.neoss.com/resources/10621_28-product-catalogue-uk-2025/,link-only
+nucleoss,"NucleOSS",html,https://www.nucleoss.com/en/resources/download/,link-only
+mode-medikal,"Mode Medikal",html,https://modeimplant.com/download-detail/Catalogs,link-only
+medentis-icx,"Medentis Medical ICX",pdf,https://icx-implants.nl/wp-content/uploads/ICX-Implants_mm02627_Productcatalogue_EN_2024.pdf,ok-200
+bredent-medical,"bredent medical",pdf,https://bredent-group.com/wp-content/uploads/2023/03/Prospekt-SKY-Implantatsystem_009991GB_20230207_low.pdf,ok-200
+bti-biotechnology-institute,"BTI Biotechnology Institute",html,https://bti-biotechnologyinstitute.com/en/solutions/dental/implants,link-only
+global-d,"Global D",html,https://www.globald.com/en/implantology/implants-prosthetics/,link-only
+biotech-dental,"Biotech Dental",pdf,https://pro.biotech-dental.com/wp-content/uploads/2024/02/Brochure_Kontact_21x21_02-2024_EN-HD.pdf,ok-200
+euroteknika-lyra-etk,"Euroteknika LYRA ETK",html,https://www.lyraetk.com/en/i-am-dentist/dental-implants/,link-only
+jdentalcare,"JDentalCare",pdf,https://jdentalcare.com/public/Cataloghi/EN/JDEvolution_Product-Catalogue.pdf,ok-200
+intra-lock,"Intra-Lock",html,https://www.intra-lock.com/Library,link-only
+plenum,"Plenum",html,https://plenum.bio/en/products/implants,link-only
+ibs-innobiosurg,"IBS InnoBioSurg",pdf,https://ibsofeurope.com/wp-content/uploads/2021/01/Catalog_Magicore_ENG.pdf,ok-200
+kyocera-finesia,"Kyocera FINESIA",html,https://www.kyocera-medical.co.jp/en/products/dental_implants/catalog.html,link-only
+sterngold,"Sterngold",pdf,https://www.sterngold.com/wp/wp-content/uploads/2018/11/666273-Rev-G-11-1-18.pdf,ok-200
+notch-implant,"Notch Implant",html,https://www.notchimplant.de/en/downloads/catalogs/,link-only
+point-implant,"Point Implant PointNix",html,https://pdf.medicalexpo.com/pdf/point-implant/point-implant-system-2024-2025-product-catalog/4588624-283667.html,link-only
+platon-japan,"Platon Japan",html,https://platon-implant.com/,link-only
+ires,"iRES",pdf,https://www.en.ires.dental/wp-content/uploads/2024/08/IresImplantCatalog_07-2024_EN.pdf,ok-200
+idi-implants-diffusion,"IDI Implants Diffusion International",pdf,https://betamedical.info/wp-content/uploads/pdf/01-home.pdf,ok-200
+trinon-qza,"Trinon QZA",pdf,https://trinon.com/fileadmin/bilder/PDF/QZA-Implant-Catalog.pdf,ok-200
+cortex-dental,"Cortex Dental",pdf,https://cortex-dental.com/wp-content/uploads/2025/04/AC-CATALOGENG.pdf,ok-200
+galimplant,"Galimplant",pdf,https://www.galimplant.com/wp-content/uploads/2021/01/catalogo-ingles-implantes.pdf,ok-200
+dentin-implants,"Dentin Implants",pdf,https://dentin.biz/wp-content/uploads/2017/05/DENTIN-catalog_2017.pdf,ok-200
+bioinfinity,"BioInfinity",pdf,https://bioinfinityimplants.com/dosyalar/2023/3/bioinfinity-e-catalog-r03.pdf,ok-200
+biomateswiss,"BiomateSWISS",html,https://www.biomateswiss.com/download_list/3_4/1,link-only
+myplant,"myplant",pdf,https://www.myplant-dental.com/wp-content/uploads/2022/02/myPlant-two_product-catalogue_UK_web.pdf,ok-200
+global-implant,"Global Implant Made in Germany",pdf,https://www.global-implant.com/myfiles/GLOBAL-NEW-CATALOGUE.pdf,ok-200
+ziacom,"Ziacom",pdf,https://ziacom.com/Biblioteca/en/Catalogue-Galaxy.pdf,ok-200
+mci,"MCI",html,https://mci-implants.de/en/downloads/,link-only
+dentaurum,"Dentaurum",pdf,https://www.dentaurum.de/files/989-965-20.pdf,ok-200
+iml-immediate-load,"IML Immediate Load",pdf,https://www.iml.swiss/docs/1590590630.pdf,ok-200

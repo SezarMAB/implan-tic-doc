@@ -1,0 +1,107 @@
+{
+  "manufacturer": "Neodent",
+  "manufacturer_slug": "neodent",
+  "compatibility": [
+    {
+      "id": "neodent_grand_morse_gm_compatibility",
+      "system": "Grand Morse",
+      "implant_platform": "GM",
+      "connection_type": "Grand Morse",
+      "compatible_implant_ids": ["neodent_helix_gm", "neodent_drive_gm", "neodent_titamax_gm"],
+      "compatible_component_categories": {
+        "single_crown": ["neodent_gm_titanium_base", "neodent_gm_universal_abutment"],
+        "bridge": ["neodent_gm_titanium_base_for_bridge", "neodent_gm_universal_abutment", "neodent_gm_micro_abutment", "neodent_gm_mini_conical_abutment"],
+        "full_arch": ["neodent_gm_mini_conical_abutment"],
+        "ti_base": ["neodent_gm_titanium_base", "neodent_gm_titanium_base_for_bridge"],
+        "multi_unit_abutment": ["neodent_gm_mini_conical_abutment", "neodent_gm_micro_abutment"],
+        "scan_body": ["neodent_gm_implant_scanbody"],
+        "healing_abutment": ["neodent_gm_healing_abutment"],
+        "cover_screw": ["neodent_gm_cover_screw"],
+        "impression_post": ["neodent_gm_implant_exact_impression"],
+        "analog": ["neodent_gm_implant_analog"]
+      },
+      "rules": [
+        {
+          "rule_type": "single_platform",
+          "description": "All Neodent Grand Morse implants (Helix GM, Drive GM, Titamax GM) feature the same Grand Morse connection regardless of implant diameter, so they share one GM prosthetic platform. Any GM-labelled prosthetic component is compatible with all GM implants.",
+          "source_reference": { "source_id": "neodent_catalog", "page": 39 },
+          "confidence": 0.92
+        },
+        {
+          "rule_type": "connection_geometry",
+          "description": "GM connection = 16 degree Morse taper with internal indexation and platform switching.",
+          "source_reference": { "source_id": "neodent_catalog", "page": 38 },
+          "confidence": 0.95
+        }
+      ],
+      "warnings": [
+        "GM components are NOT interchangeable with GM Narrow (NGM) or Helix Short (HS) platforms - those are distinct prosthetic platforms."
+      ],
+      "notes": "Quote (p39): 'ONE PROSTHETIC PLATFORM - All Neodent Grand Morse implants feature the unique Grand Morse connection regardless of the implant diameter.'"
+    },
+    {
+      "id": "neodent_gm_narrow_ngm_compatibility",
+      "system": "Grand Morse Narrow (NGM)",
+      "implant_platform": "NGM",
+      "connection_type": "GM Narrow",
+      "compatible_implant_ids": ["neodent_helix_gm_narrow"],
+      "compatible_component_categories": {
+        "single_crown": ["neodent_ngm_titanium_base"],
+        "bridge": [],
+        "full_arch": [],
+        "ti_base": ["neodent_ngm_titanium_base"],
+        "multi_unit_abutment": [],
+        "scan_body": [],
+        "healing_abutment": [],
+        "cover_screw": [],
+        "impression_post": [],
+        "analog": []
+      },
+      "rules": [
+        {
+          "rule_type": "dedicated_platform",
+          "description": "Helix GM Narrow (Ø2.9) uses the GM Narrow connection: 16 degree Morse taper with internal HEXAGONAL indexation. Restorative components carry the NGM prefix and are specific to this platform.",
+          "source_reference": { "source_id": "neodent_catalog", "page": 126 },
+          "confidence": 0.85
+        }
+      ],
+      "warnings": [
+        "Do NOT use standard GM prosthetics on Helix GM Narrow. NGM has an internal hexagonal index distinct from the standard GM connection.",
+        "Only the NGM Titanium Base was transcribed; other NGM components (NGM Micro/Universal Abutment, NGM Temporary Abutment, NGM Healing Abutment) exist on p134-139 but were not individually modelled."
+      ],
+      "notes": "Neo Screwdriver is shared between GM and GM Narrow per p39/p127, but prosthetic platforms differ."
+    },
+    {
+      "id": "neodent_helix_short_hs_compatibility",
+      "system": "Helix Short",
+      "implant_platform": "HS",
+      "connection_type": "Helix Short connection",
+      "compatible_implant_ids": ["neodent_helix_short_gm"],
+      "compatible_component_categories": {
+        "single_crown": ["neodent_hs_titanium_base"],
+        "bridge": [],
+        "full_arch": [],
+        "ti_base": ["neodent_hs_titanium_base"],
+        "multi_unit_abutment": [],
+        "scan_body": [],
+        "healing_abutment": [],
+        "cover_screw": [],
+        "impression_post": [],
+        "analog": []
+      },
+      "rules": [
+        {
+          "rule_type": "dedicated_platform",
+          "description": "Helix Short is built on a new prosthetic platform with a transmucosal collar (tissue level). Restorative components carry the HS prefix and are specific to this platform.",
+          "source_reference": { "source_id": "neodent_catalog", "page": 144 },
+          "confidence": 0.8
+        }
+      ],
+      "warnings": [
+        "Helix Short uses its own HS connection/platform; do NOT assume standard GM prosthetic compatibility.",
+        "Only the HS Titanium Base was transcribed; other HS components (HS Mini Conical, HS Exact, HS Custom Abutment, HS Healing Abutments) exist on p152-157 but were not individually modelled."
+      ],
+      "notes": "Ordering table is labelled 'Helix Short GM Implants' but the connection is the distinct Helix Short (HS) platform with transmucosal collar."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "manufacturer": "ZimVie",
+  "manufacturer_slug": "zimvie",
+  "compatibility": [
+    {
+      "id": "zimvie_tsx_internal_hex_3_5_compatibility",
+      "system": "TSX",
+      "implant_platform": "3.5 mmD",
+      "connection_type": "internal_hex (2.5 mmD)",
+      "compatible_implant_ids": ["zimvie_tsx_3_7", "zimvie_tsx_4_1", "zimvie_tsx_4_7"],
+      "compatible_component_categories": {
+        "single_crown": ["zimvie_tsx_angled_abutment_20", "zimvie_tsx_umua_ti_base"],
+        "bridge": ["zimvie_tsx_universal_mua", "zimvie_tsx_universal_mua_angled_17"],
+        "full_arch": ["zimvie_tsx_universal_mua"],
+        "ti_base": ["zimvie_tsx_umua_ti_base"],
+        "multi_unit_abutment": ["zimvie_tsx_universal_mua", "zimvie_tsx_universal_mua_angled_17"],
+        "scan_body": ["zimvie_tsx_umua_scan_body"],
+        "healing_abutment": ["zimvie_encode_emergence_healing_abutment", "zimvie_tsx_healing_collar"],
+        "cover_screw": ["TSC"],
+        "impression_post": ["zimvie_tsx_fixture_mount_transfer", "zimvie_tsx_umua_impression_coping"],
+        "analog": ["UMUA-A", "UMUA-DA"]
+      },
+      "rules": [
+        {
+          "rule_type": "platform_match",
+          "description": "TSX 3.7, 4.1 and 4.7 mmD implants share a 3.5 mmD platform with a 2.5 mmD internal hex connection; components listed under the 3.5 mmD implant platform are compatible.",
+          "source_reference": {"source_id": "zimvie_tsx_catalog", "page": 3},
+          "confidence": 0.85
+        }
+      ],
+      "warnings": ["4.7 mmD implant body sits on a 3.5 mmD platform (platform-switched) - verify emergence profile selection."],
+      "notes": "Internal hex 2.5 mmD shared across TSX 3.5 mmD and 4.5 mmD platforms; restorative components are color/profile-coded by platform."
+    },
+    {
+      "id": "zimvie_tsx_internal_hex_4_5_compatibility",
+      "system": "TSX",
+      "implant_platform": "4.5 mmD",
+      "connection_type": "internal_hex (2.5 mmD)",
+      "compatible_implant_ids": ["zimvie_tsx_5_4", "zimvie_tsx_6_0"],
+      "compatible_component_categories": {
+        "single_crown": ["zimvie_tsx_angled_abutment_20", "zimvie_tsx_umua_ti_base"],
+        "bridge": ["zimvie_tsx_universal_mua", "zimvie_tsx_universal_mua_angled_17"],
+        "full_arch": ["zimvie_tsx_universal_mua"],
+        "ti_base": ["zimvie_tsx_umua_ti_base"],
+        "multi_unit_abutment": ["zimvie_tsx_universal_mua", "zimvie_tsx_universal_mua_angled_17"],
+        "scan_body": ["zimvie_tsx_umua_scan_body"],
+        "healing_abutment": ["zimvie_encode_emergence_healing_abutment", "zimvie_tsx_healing_collar"],
+        "cover_screw": ["TSCW"],
+        "impression_post": ["zimvie_tsx_fixture_mount_transfer", "zimvie_tsx_umua_impression_coping"],
+        "analog": ["UMUA-A", "UMUA-DA"]
+      },
+      "rules": [
+        {
+          "rule_type": "platform_match",
+          "description": "TSX 5.4 and 6.0 mmD implants share a 4.5 mmD platform with a 2.5 mmD internal hex connection; 4.5 mmD platform components are compatible.",
+          "source_reference": {"source_id": "zimvie_tsx_catalog", "page": 3},
+          "confidence": 0.85
+        }
+      ],
+      "warnings": ["6.0 mmD implant body sits on a purple color-coded 4.5 mmD platform (platform-switched), unlike TSV."],
+      "notes": null
+    },
+    {
+      "id": "zimvie_tsx_conical_hex_np_compatibility",
+      "system": "TSX",
+      "implant_platform": "NP (2.9 mmD)",
+      "connection_type": "conical_hex (2.1 mmD)",
+      "compatible_implant_ids": ["zimvie_tsx_3_1"],
+      "compatible_component_categories": {
+        "single_crown": ["zimvie_tsx_angled_abutment_20"],
+        "bridge": ["zimvie_tsx_universal_mua"],
+        "full_arch": ["zimvie_tsx_universal_mua"],
+        "ti_base": ["zimvie_tsx_umua_ti_base"],
+        "multi_unit_abutment": ["zimvie_tsx_universal_mua"],
+        "scan_body": ["zimvie_tsx_umua_scan_body"],
+        "healing_abutment": ["zimvie_tsx_healing_collar"],
+        "cover_screw": ["CCSNP"],
+        "impression_post": ["zimvie_tsx_umua_impression_coping"],
+        "analog": ["UMUA-A"]
+      },
+      "rules": [
+        {
+          "rule_type": "platform_match",
+          "description": "The TSX 3.1 mmD implant uses an NP (2.9 mmD) platform with a 2.1 mmD conical hex connection, distinct from the 2.5 mmD internal hex of larger TSX implants. Only NP-coded components apply.",
+          "source_reference": {"source_id": "zimvie_tsx_catalog", "page": 3},
+          "confidence": 0.85
+        }
+      ],
+      "warnings": ["NP conical-hex connection differs from the 2.5 mmD internal hex; do not use 3.5/4.5 mmD platform-specific components."],
+      "notes": "Cover screw CCSNP. Multi-unit / universal abutment components offer NP variants (e.g. UMUA-NP29xS)."
+    },
+    {
+      "id": "zimvie_certain_internal_connection_compatibility",
+      "system": "Certain",
+      "implant_platform": "3.4 / 4.1 / 5 / 6",
+      "connection_type": "Certain internal connection",
+      "compatible_implant_ids": ["zimvie_t3pro_certain_tapered", "zimvie_t3pro_certain_parallel", "zimvie_full_osseotite_tapered_certain", "zimvie_full_osseotite_tapered_certain_prevail"],
+      "compatible_component_categories": {
+        "single_crown": ["zimvie_certain_express_ti_base", "zimvie_preformance_post"],
+        "bridge": ["zimvie_certain_express_ti_base"],
+        "full_arch": [],
+        "ti_base": ["zimvie_certain_express_ti_base"],
+        "multi_unit_abutment": [],
+        "scan_body": ["zimvie_encode_emergence_healing_abutment"],
+        "healing_abutment": ["zimvie_encode_emergence_healing_abutment"],
+        "cover_screw": ["IMCSF34", "ICSF41", "ICSF50", "ICSF60"],
+        "impression_post": ["zimvie_preformance_post"],
+        "analog": []
+      },
+      "rules": [
+        {
+          "rule_type": "connection_match",
+          "description": "All implants on the Certain internal connection (T3, T3 with DCD, T3 PRO, Full Osseotite, PREVAIL; tapered and parallel-walled) share Certain restorative components matched by restorative platform (3.4/4.1/5/6).",
+          "source_reference": {"source_id": "zimvie_t3pro_certain_catalog", "page": 4},
+          "confidence": 0.78
+        },
+        {
+          "rule_type": "platform_switching",
+          "description": "Platform-switched variants present a restorative platform smaller than body diameter (e.g. 4/3, 5/4, 6/5 mmP); select restorative components by the prosthetic platform, not the implant body diameter.",
+          "source_reference": {"source_id": "zimvie_t3pro_certain_catalog", "page": 4},
+          "confidence": 0.78
+        }
+      ],
+      "warnings": ["Certain (internal) components are NOT interchangeable with External Hex components despite shared T3 branding.", "Per-component SKUs on pages 29-32 need manual review."],
+      "notes": "Encode is a 3-in-1 healing abutment/impression coping/scan body usable in the Certain restorative workflow."
+    },
+    {
+      "id": "zimvie_external_hex_compatibility",
+      "system": "External Hex",
+      "implant_platform": "3.4 / 4.1 / 5.0 / 6.0",
+      "connection_type": "external_hex",
+      "compatible_implant_ids": ["zimvie_t3_external_hex_tapered", "zimvie_t3_external_hex_parallel", "zimvie_t3_short_external_hex"],
+      "compatible_component_categories": {
+        "single_crown": ["zimvie_gentek_ti_base", "zimvie_gingihue_post"],
+        "bridge": ["zimvie_gentek_ti_base"],
+        "full_arch": [],
+        "ti_base": ["zimvie_gentek_ti_base"],
+        "multi_unit_abutment": [],
+        "scan_body": ["zimvie_gentek_scan_body"],
+        "healing_abutment": [],
+        "cover_screw": [],
+        "impression_post": [],
+        "analog": []
+      },
+      "rules": [
+        {
+          "rule_type": "platform_match",
+          "description": "T3 External Hex implants (tapered, parallel-walled, short) carry restorative platforms 3.4/4.1/5.0/6.0 mmP. GenTek Ti-bases/scan bodies and GingiHue posts are matched by restorative platform; final connection is the universal external hex.",
+          "source_reference": {"source_id": "zimvie_external_hex_catalog", "page": 7},
+          "confidence": 0.8
+        }
+      ],
+      "warnings": ["External Hex components require the final Gold-Tite Screw (UNISG), which is ordered separately for GingiHue Posts.", "External Hex is NOT compatible with Certain internal-connection components."],
+      "notes": "Diameter (D) vs restorative platform (P): 3.25 mmD x 3.4 mmP, 4.0 mmD x 4.1 mmP, 5.0 mmD x 5.0 mmP, 6.0 mmD x 6.0 mmP."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "manufacturer": "Neodent",
+  "manufacturer_slug": "neodent",
+  "sources": [
+    {
+      "source_id": "neodent_catalog",
+      "file_name": "catalog.pdf",
+      "file_path": "../../implant-catalogs/neodent/catalog.pdf",
+      "document_title": "Neodent Grand Morse Product Catalogue (EN)",
+      "document_type": "product_catalog",
+      "language": "en",
+      "year": 2025,
+      "page_count": 194,
+      "processed": true,
+      "source_url": "https://www.straumann.com/content/dam/media-center/neodent/en/documents/catalog/product-catalog/103_neodent_gm_catalogue_en_eU_lr.pdf",
+      "download_date": "2026-05-21",
+      "notes": "PDF created with Adobe InDesign 21.0 (CreationDate Dec 2025). Text layer is extractable on 179/194 pages via pdftotext -layout; no OCR was needed. Article/ordering tables are clean; product overview pages are graphically dense. Catalog covers multiple systems (Zi Ceramic, Grand Morse Implant System incl. Helix GM / Drive GM / Titamax GM, Helix GM Narrow / NGM, Helix Short, Zygoma GM, prosthetics, guided surgery, NeoArch, digital). This extraction focuses on the Grand Morse (GM) implant line and its core prosthetic component families per task scope."
+    }
+  ]
+}

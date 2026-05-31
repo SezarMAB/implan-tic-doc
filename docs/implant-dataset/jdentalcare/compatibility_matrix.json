@@ -1,0 +1,66 @@
+{
+  "manufacturer": "JDentalCare",
+  "manufacturer_slug": "jdentalcare",
+  "compatibility": [
+    {
+      "id": "jdentalcare_jdevolution_single_connection_compatibility",
+      "system": "JDEvolution",
+      "implant_platform": "JDEvolution",
+      "connection_type": "JDEvolution single prosthetic connection (conical + internal hexagon)",
+
+      "compatible_implant_ids": ["jdentalcare_jdevolution"],
+
+      "compatible_component_categories": {
+        "single_crown": ["jdentalcare_jdevolution_gp_abutment", "jdentalcare_jdevolution_anatomic_abutment", "jdentalcare_jdevolution_tibase", "jdentalcare_jdevolution_rapid_abutment"],
+        "bridge": ["jdentalcare_jdevolution_gp_abutment", "jdentalcare_jdevolution_anatomic_abutment", "jdentalcare_jdevolution_conical_abutment", "jdentalcare_jdevolution_tibase"],
+        "full_arch": ["jdentalcare_jdevolution_conical_abutment"],
+        "ti_base": ["jdentalcare_jdevolution_tibase"],
+        "multi_unit_abutment": ["jdentalcare_jdevolution_conical_abutment"],
+        "scan_body": ["jdentalcare_jdevolution_scanbody"],
+        "healing_abutment": ["jdentalcare_jdevolution_healing_abutment"],
+        "cover_screw": ["jdentalcare_jdevolution_cover_screw"],
+        "impression_post": ["jdentalcare_jdevolution_impression_coping"],
+        "analog": ["jdentalcare_jdevolution_implant_replica"],
+        "temporary_abutment": ["jdentalcare_jdevolution_temporary_abutment"],
+        "screw": ["jdentalcare_jdevolution_prosthetic_screw"]
+      },
+
+      "rules": [
+        {
+          "rule_type": "single_platform_match",
+          "description": "JDEvolution uses one single prosthetic connection for all four implant diameters (Ø3.7/4.3/5.0/6.0). Any prosthetic component labelled 'JDEvolution' connects to any JDEvolution implant regardless of implant diameter. Emergence-profile sizing (e.g. healing-abutment Ø4.0-7.5) is restorative diameter, not connection compatibility.",
+          "source_reference": {"source_id": "jdentalcare_catalog", "file_name": "catalog.pdf", "page": 2, "section": "SINGLE PROSTHETIC CONNECTION"},
+          "source_quote": "Single prosthetic connection for all diameters; Reduces inventory and enhanced working flexibility.",
+          "confidence": 0.92
+        },
+        {
+          "rule_type": "engaging_vs_non_engaging",
+          "description": "Components exist in Engaging (suffix EC) and Non-Engaging (suffix NEC) versions. Engaging parts index against the internal hexagon (single-unit/anti-rotation); non-engaging parts are for splinted/multi-unit restorations. Catalogue lists both for abutments, temporaries, TiBases, scan bodies and CAD/CAM interfaces.",
+          "source_reference": {"source_id": "jdentalcare_catalog", "file_name": "catalog.pdf", "page": 6},
+          "source_quote": "EVGPA40EC GP Abutment Ø 4.0 Engaging JDEvolution; EVGPA40NEC GP Abutment Ø 4.0 Non Engaging JDEvolution",
+          "confidence": 0.85
+        },
+        {
+          "rule_type": "conical_abutment_secondary_platform",
+          "description": "The Conical Abutment seats on the JDEvolution implant and presents its own secondary prosthetic platform with a dedicated component set (Conical Abutment TiBase, ScanBody, GP, temporary, copings, replica). Components labelled 'for Conical Abutment' connect to the conical abutment, not directly to the implant.",
+          "source_reference": {"source_id": "jdentalcare_catalog", "file_name": "catalog.pdf", "page": 7, "section": "Conical Abutment / TiBase, ScanPost CAD CAM"},
+          "source_quote": "EVCASBCEC ScanBody Conical Abutment JDEvolution; EVCATIBC TiBase for Conical Abutment JDEvolution (H 5.0)",
+          "confidence": 0.85
+        },
+        {
+          "rule_type": "torque_specification",
+          "description": "Recommended torque values: implant-level final abutments and TiBases 30 Ncm; implant-level prosthetic screws 30 Ncm; conical-abutment prosthetic screws and conical-abutment-level GP/CAD-CAM parts 15 Ncm; conical abutments themselves 30 Ncm.",
+          "source_reference": {"source_id": "jdentalcare_catalog", "file_name": "catalog.pdf", "page": 6},
+          "source_quote": "Torque recommended 30 Ncm (abutments); Torque recommended 15 Ncm (conical abutment prosthetic screw)",
+          "confidence": 0.8
+        }
+      ],
+
+      "warnings": [
+        "Engaging vs non-engaging selection is clinical-case dependent; do not substitute across single-unit vs splinted indications.",
+        "Conical-abutment-level parts are NOT interchangeable with implant-level parts despite shared 'JDEvolution' naming."
+      ],
+      "notes": "All compatibility derived from catalogue product-specification and ordering pages (2, 5-8). No cross-manufacturer compatibility is stated or implied."
+    }
+  ]
+}

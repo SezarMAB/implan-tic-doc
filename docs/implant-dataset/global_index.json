@@ -1,0 +1,119 @@
+{
+  "dataset_name": "Dental Implant Brochure Extraction Dataset",
+  "created_at": "2026-05-21",
+  "root_input_folder": "../implant-catalogs",
+  "root_output_folder": "./implant-dataset",
+  "run_mode": "pilot",
+  "run_scope": "3 manufacturers (Neodent, ZimVie, JDentalCare); full vision image-cropping",
+  "totals": {
+    "manufacturers": 4,
+    "sources": 13,
+    "implants": 25,
+    "prosthetic_components": 39,
+    "compatibility_rules": 14,
+    "images_on_disk": 481,
+    "validation_warnings": 0,
+    "validation_errors": 0,
+    "products_universal_schema": 382,
+    "compatibility_edges": 1167
+  },
+  "manufacturers": [
+    {
+      "manufacturer": "Neodent",
+      "manufacturer_slug": "neodent",
+      "implant_count": 5,
+      "component_count": 13,
+      "source_count": 1,
+      "compatibility_rule_count": 4,
+      "image_count": 24,
+      "folder": "neodent/",
+      "sources_json": "neodent/sources.json",
+      "implants_json": "neodent/implants.json",
+      "prosthetic_components_json": "neodent/prosthetic_components.json",
+      "compatibility_matrix_json": "neodent/compatibility_matrix.json",
+      "extraction_report": "neodent/extraction_report.md",
+      "systems": [
+        "Helix GM",
+        "Drive GM",
+        "Titamax GM",
+        "Helix GM Narrow (NGM)",
+        "Helix Short (HS)"
+      ]
+    },
+    {
+      "manufacturer": "ZimVie (Zimmer Biomet / Biomet 3i)",
+      "manufacturer_slug": "zimvie",
+      "implant_count": 13,
+      "component_count": 14,
+      "source_count": 10,
+      "compatibility_rule_count": 6,
+      "image_count": 32,
+      "folder": "zimvie/",
+      "sources_json": "zimvie/sources.json",
+      "implants_json": "zimvie/implants.json",
+      "prosthetic_components_json": "zimvie/prosthetic_components.json",
+      "compatibility_matrix_json": "zimvie/compatibility_matrix.json",
+      "extraction_report": "zimvie/extraction_report.md",
+      "systems": [
+        "TSX",
+        "T3 PRO / T3 (Certain)",
+        "External Hex T3",
+        "TSV (compendium only)",
+        "Trabecular Metal (compendium only)"
+      ]
+    },
+    {
+      "manufacturer": "JDentalCare",
+      "manufacturer_slug": "jdentalcare",
+      "implant_count": 1,
+      "component_count": 12,
+      "source_count": 1,
+      "compatibility_rule_count": 4,
+      "image_count": 13,
+      "folder": "jdentalcare/",
+      "sources_json": "jdentalcare/sources.json",
+      "implants_json": "jdentalcare/implants.json",
+      "prosthetic_components_json": "jdentalcare/prosthetic_components.json",
+      "compatibility_matrix_json": "jdentalcare/compatibility_matrix.json",
+      "extraction_report": "jdentalcare/extraction_report.md",
+      "systems": [
+        "JDEvolution (single conical + internal-hex platform; JDEvolution Plus short variants noted only)"
+      ]
+    },
+    {
+      "manufacturer": "Neoss",
+      "manufacturer_slug": "neoss",
+      "schema": "universal_v2",
+      "implant_count": 6,
+      "component_count": 187,
+      "surgical_tool_count": 154,
+      "digital_count": 21,
+      "regenerative_count": 13,
+      "product_count": 382,
+      "compatibility_edge_count": 1235,
+      "compatibility_group_count": 4,
+      "source_count": 1,
+      "image_count": 412,
+      "folder": "neoss/",
+      "sources_json": "neoss/sources.json",
+      "products_json": "neoss/products.json",
+      "implants_json": "neoss/implants.json",
+      "restorative_components_json": "neoss/restorative_components.json",
+      "surgical_tools_json": "neoss/surgical_tools.json",
+      "digital_components_json": "neoss/digital_components.json",
+      "compatibility_edges_json": "neoss/compatibility_edges.json",
+      "compatibility_matrix_json": "neoss/compatibility_matrix.json",
+      "extraction_report": "neoss/extraction_report.md",
+      "systems": [
+        "ProActive Edge",
+        "ProActive Tapered",
+        "ProActive Wide",
+        "ProActive Sinus",
+        "ProActive Straight (SP)",
+        "ProActive Straight NP Ø3.25"
+      ],
+      "products_imaged": 363
+    }
+  ],
+  "notes": "Mixed schema: neodent/zimvie/jdentalcare = pilot schema (implants/prosthetic_components/compatibility_matrix); neoss = universal_v2 schema (products + 4 typed files + compatibility_edges). See each folder's files."
+}

@@ -1,0 +1,539 @@
+{
+  "manufacturer": "Neodent",
+  "manufacturer_slug": "neodent",
+  "implants": [
+    {
+      "id": "neodent_helix_gm",
+      "manufacturer": "Neodent",
+      "brand": "Neodent",
+      "system": "Grand Morse",
+      "product_line": "Helix GM",
+      "implant_name": "Neodent Helix GM Implant",
+      "implant_variant": "Helix GM (size matrix)",
+      "article_number": null,
+      "article_number_note": "One article number per diameter x length x surface. Acqua and NeoPoros each have a full grid. Examples (Acqua): Ø3.5x10=140.944, Ø4.0x10=140.983, Ø5.0x10=140.954, Ø6.0x10=140.1010, Ø7.0x10=140.1060. NeoPoros mirrors with prefix 109.",
+
+      "implant_level": "bone_level",
+      "body_shape": "tapered",
+      "apex_shape": "conical_active_apex",
+      "neck_design": "cylindrical_coronal",
+      "collar_design": null,
+
+      "connection_type": "Grand Morse",
+      "connection_geometry": "16 degree Morse taper with internal indexation, platform switching",
+      "platform": "GM",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "GM",
+      "indexing": "internal_indexed",
+
+      "surface_type": "Acqua or NeoPoros",
+      "material": "Titanium",
+      "thread_type": "double_threaded",
+      "thread_profile": "dynamic_progressive: trapezoidal compressing coronal, V-shape self-tapping apical",
+      "thread_pitch_mm": null,
+      "self_tapping": true,
+      "cutting_flutes": "helical flutes on active apex",
+
+      "diameter_mm": null,
+      "length_mm": null,
+      "available_diameters_mm": [3.5, 3.75, 4.0, 4.3, 5.0, 6.0, 7.0],
+      "available_lengths_mm": [8.0, 10.0, 11.5, 13.0, 16.0, 18.0],
+
+      "indications": ["all bone densities", "immediate placement post-extraction"],
+      "bone_quality_recommendations": ["type I", "type II", "type III", "type IV"],
+      "drilling_protocol_reference": "Drill Sequence p47 (and Control System sequence p47); max torque 60 N.cm; insertion 30 rpm",
+
+      "compatible_components": {
+        "abutments": ["GM Abutment", "GM Micro Abutment", "GM Universal Abutment", "GM Anatomic Abutment", "GM Mini Conical Abutment"],
+        "ti_bases": ["GM Titanium Base", "GM Titanium Base for Bridge", "Titanium Base C for GM"],
+        "scan_bodies": ["GM Implant Scanbody", "GM Implant Intraoral Scanbody"],
+        "healing_abutments": ["GM Healing Abutment", "GM Customizable Healing Abutment"],
+        "cover_screws": ["GM Cover Screw 0 mm (117.021)", "GM Cover Screw 2 mm (117.022)"],
+        "impression_posts": ["GM Implant Exact (Closed/Open Tray)", "GM Abutment Impression Coping"],
+        "analogs": ["GM Implant Analog Ø3.5/3.75 (101.103)", "GM Implant Analog Ø4.0/4.3 (101.089)", "GM Implant Analog Ø5.0/6.0 (101.090)"],
+        "multi_unit_abutments": ["GM Mini Conical Abutment", "GM Micro Abutment"],
+        "temporary_abutments": ["GM Temporary Abutment", "GM Pro PEEK Abutment"],
+        "screws": ["Neo Screwdriver (104.060)"],
+        "crowns_or_restorations": ["single-unit screw/cement-retained", "multiple-unit screw/cement-retained", "overdenture"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "Single GM prosthetic platform for all implant diameters (one connection regardless of diameter). Restorative portfolio shown on p41 and p52-67.",
+
+      "identification_features": {
+        "xray_visible_features": ["fully tapered body", "double progressive thread", "internal conical (Morse taper) connection"],
+        "visual_features": ["cylindrical coronal / conical apical hybrid contour", "active apex with soft rounded tip and helical flutes", "platform-switched GM connection with internal index"],
+        "distinguishing_features": ["dynamic progressive thread design (trapezoidal coronal to V-shape apical)"],
+        "similar_to": ["Drive GM", "Titamax GM (share GM connection)"],
+        "not_to_confuse_with": ["Drive GM (square threads, reverse cutting chambers)", "Titamax GM (parallel-walled cylindrical body)"]
+      },
+
+      "images": {
+        "implant_main": "images/implants/neodent_helix_gm/main.png",
+        "implant_side_view": null,
+        "technical_drawing": "images/implants/neodent_helix_gm/technical_drawing.png",
+        "xray_example": null,
+        "catalog_crops": []
+      },
+
+      "source_references": [
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 46,
+          "section": "Helix GM - Product Features",
+          "evidence_type": "text",
+          "source_quote": "Full dual tapered implant; Hybrid contour with a cylindrical coronal part and conical on the apical area; Active apex including a soft rounded small tip and helicoidal flutes; Dynamic progressive thread design; Double threaded implant; Grand Morse connection. Maximum torque for implant placement: 60 N.cm."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 47,
+          "section": "Helix GM Implants - ordering table",
+          "evidence_type": "table",
+          "source_quote": "Helix GM Implants Ø3.5/3.75/4.0/4.3/5.0/6.0/7.0 in lengths 8.0/10.0/11.5/13.0/16.0/18.0 mm; Acqua and NeoPoros article numbers (e.g. 140.944 / 109.944)."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 40,
+          "section": "Grand Stability - Helix design",
+          "evidence_type": "figure",
+          "source_quote": "Helix Grand Morse is an innovative hybrid implant design. Coronal 2-12 degrees, Apex 16 degrees."
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.92,
+        "dimensions": 0.95,
+        "connection": 0.95,
+        "surface": 0.9,
+        "compatibility": 0.8,
+        "images": 0.85
+      },
+
+      "notes": "One object per model with size matrix in arrays (catalog lists per-diameter x length SKUs across two surfaces). diameter_mm/length_mm left null at model level. Article numbers per SKU available on p47.",
+      "last_updated": "2026-05-21"
+    },
+    {
+      "id": "neodent_drive_gm",
+      "manufacturer": "Neodent",
+      "brand": "Neodent",
+      "system": "Grand Morse",
+      "product_line": "Drive GM",
+      "implant_name": "Neodent Drive GM Implant",
+      "implant_variant": "Drive GM (size matrix)",
+      "article_number": null,
+      "article_number_note": "Acqua Ø3.5: 140.958-140.963; Ø4.3: 140.964-140.969; Ø5.0: 140.970-140.975 (lengths 8/10/11.5/13/16/18). NeoPoros mirrors with 109 prefix.",
+
+      "implant_level": "bone_level",
+      "body_shape": "tapered",
+      "apex_shape": "rounded_with_sharp_edge",
+      "neck_design": null,
+      "collar_design": null,
+
+      "connection_type": "Grand Morse",
+      "connection_geometry": "16 degree Morse taper with internal indexation, platform switching",
+      "platform": "GM",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "GM",
+      "indexing": "internal_indexed",
+
+      "surface_type": "Acqua or NeoPoros",
+      "material": "Titanium",
+      "thread_type": "double_threaded",
+      "thread_profile": "square shape threads",
+      "thread_pitch_mm": null,
+      "self_tapping": null,
+      "cutting_flutes": "reverse cutting chambers distributed across implant body",
+
+      "diameter_mm": null,
+      "length_mm": null,
+      "available_diameters_mm": [3.5, 4.3, 5.0],
+      "available_lengths_mm": [8.0, 10.0, 11.5, 13.0, 16.0, 18.0],
+
+      "indications": ["bone types III and IV", "immediate placement post-extraction"],
+      "bone_quality_recommendations": ["type III", "type IV"],
+      "drilling_protocol_reference": "Drill Sequence p49; final pilot drill optional in bone types III/IV; max torque 60 N.cm; insertion 30 rpm",
+
+      "compatible_components": {
+        "abutments": ["GM Abutment", "GM Micro Abutment", "GM Universal Abutment", "GM Anatomic Abutment", "GM Mini Conical Abutment"],
+        "ti_bases": ["GM Titanium Base", "GM Titanium Base for Bridge", "Titanium Base C for GM"],
+        "scan_bodies": ["GM Implant Scanbody", "GM Implant Intraoral Scanbody"],
+        "healing_abutments": ["GM Healing Abutment", "GM Customizable Healing Abutment"],
+        "cover_screws": ["GM Cover Screw 0 mm (117.021)", "GM Cover Screw 2 mm (117.022)"],
+        "impression_posts": ["GM Implant Exact (Closed/Open Tray)"],
+        "analogs": ["GM Implant Analog Ø3.5/3.75 (101.103)", "GM Implant Analog Ø4.0/4.3 (101.089)", "GM Implant Analog Ø5.0/6.0 (101.090)"],
+        "multi_unit_abutments": ["GM Mini Conical Abutment", "GM Micro Abutment"],
+        "temporary_abutments": ["GM Temporary Abutment", "GM Pro PEEK Abutment"],
+        "screws": ["Neo Screwdriver (104.060)"],
+        "crowns_or_restorations": ["single-unit screw/cement-retained", "multiple-unit screw/cement-retained", "overdenture"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "Shares the single GM prosthetic platform with all other GM implants regardless of diameter.",
+
+      "identification_features": {
+        "xray_visible_features": ["tapered body", "square-profile double thread", "internal Morse taper connection"],
+        "visual_features": ["square shape threads", "reverse cutting chambers along body", "rounded apex with sharp edge"],
+        "distinguishing_features": ["reverse cutting chambers; square threads (vs Helix progressive/Titamax V-shape)"],
+        "similar_to": ["Helix GM", "Titamax GM"],
+        "not_to_confuse_with": ["Helix GM (progressive trapezoidal-to-V threads)", "Titamax GM (parallel-walled, V-shape)"]
+      },
+
+      "images": {
+        "implant_main": "images/implants/neodent_drive_gm/main.png",
+        "implant_side_view": null,
+        "technical_drawing": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+
+      "source_references": [
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 48,
+          "section": "Drive GM - Product Features",
+          "evidence_type": "text",
+          "source_quote": "Tapered implant; Square shape threads; Double threaded implant; Reverse cutting chambers distributed across the implant body; Rounded apex with a sharp edge; Grand Morse connection. Indicated for bone types III and IV."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 49,
+          "section": "Drive GM Implants - ordering table",
+          "evidence_type": "table",
+          "source_quote": "Drive GM Implants Ø3.5/4.3/5.0 in 8.0/10.0/11.5/13.0/16.0/18.0 mm; Acqua 140.958-140.975, NeoPoros 109.958-109.975."
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.92,
+        "dimensions": 0.95,
+        "connection": 0.95,
+        "surface": 0.9,
+        "compatibility": 0.8,
+        "images": 0.85
+      },
+
+      "notes": "Per-SKU article numbers in arrays on p49.",
+      "last_updated": "2026-05-21"
+    },
+    {
+      "id": "neodent_titamax_gm",
+      "manufacturer": "Neodent",
+      "brand": "Neodent",
+      "system": "Grand Morse",
+      "product_line": "Titamax GM",
+      "implant_name": "Neodent Titamax GM Implant",
+      "implant_variant": "Titamax GM (size matrix)",
+      "article_number": null,
+      "article_number_note": "Acqua Ø3.5: 140.906-140.912; Ø3.75: 140.899-140.905; Ø4.0: 140.913-140.919; Ø5.0: 140.920-140.924. NeoPoros mirrors with 109 prefix.",
+
+      "implant_level": "bone_level",
+      "body_shape": "cylindrical",
+      "apex_shape": "self_tapping",
+      "neck_design": null,
+      "collar_design": null,
+
+      "connection_type": "Grand Morse",
+      "connection_geometry": "16 degree Morse taper with internal indexation, platform switching",
+      "platform": "GM",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "GM",
+      "indexing": "internal_indexed",
+
+      "surface_type": "Acqua or NeoPoros",
+      "material": "Titanium",
+      "thread_type": "double_threaded",
+      "thread_profile": "V-shape threads",
+      "thread_pitch_mm": null,
+      "self_tapping": true,
+      "cutting_flutes": null,
+
+      "diameter_mm": null,
+      "length_mm": null,
+      "available_diameters_mm": [3.5, 3.75, 4.0, 5.0],
+      "available_lengths_mm": [7.0, 8.0, 9.0, 11.0, 13.0, 15.0, 17.0],
+
+      "indications": ["bone types I and II", "grafted areas such as bone block"],
+      "bone_quality_recommendations": ["type I", "type II"],
+      "drilling_protocol_reference": "Drill Sequence p51; self-tapping (no bone tap or contour drill required); max torque 60 N.cm; insertion 30 rpm",
+
+      "compatible_components": {
+        "abutments": ["GM Abutment", "GM Micro Abutment", "GM Universal Abutment", "GM Anatomic Abutment", "GM Mini Conical Abutment"],
+        "ti_bases": ["GM Titanium Base", "GM Titanium Base for Bridge", "Titanium Base C for GM"],
+        "scan_bodies": ["GM Implant Scanbody", "GM Implant Intraoral Scanbody"],
+        "healing_abutments": ["GM Healing Abutment", "GM Customizable Healing Abutment"],
+        "cover_screws": ["GM Cover Screw 0 mm (117.021)", "GM Cover Screw 2 mm (117.022)"],
+        "impression_posts": ["GM Implant Exact (Closed/Open Tray)"],
+        "analogs": ["GM Implant Analog Ø3.5/3.75 (101.103)", "GM Implant Analog Ø4.0/4.3 (101.089)", "GM Implant Analog Ø5.0/6.0 (101.090)"],
+        "multi_unit_abutments": ["GM Mini Conical Abutment", "GM Micro Abutment"],
+        "temporary_abutments": ["GM Temporary Abutment", "GM Pro PEEK Abutment"],
+        "screws": ["Neo Screwdriver (104.060)"],
+        "crowns_or_restorations": ["single-unit screw/cement-retained", "multiple-unit screw/cement-retained", "overdenture"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "Shares single GM prosthetic platform with all GM implants.",
+
+      "identification_features": {
+        "xray_visible_features": ["parallel-walled (cylindrical) body", "V-shape double thread", "internal Morse taper connection"],
+        "visual_features": ["cylindrical parallel walls", "V-shape threads", "self-tapping apex"],
+        "distinguishing_features": ["parallel-walled cylindrical body distinguishes it from tapered Helix GM and Drive GM"],
+        "similar_to": ["Helix GM", "Drive GM"],
+        "not_to_confuse_with": ["Helix GM (tapered)", "Drive GM (tapered, square threads)"]
+      },
+
+      "images": {
+        "implant_main": "images/implants/neodent_titamax_gm/main.png",
+        "implant_side_view": null,
+        "technical_drawing": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+
+      "source_references": [
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 50,
+          "section": "Titamax GM - Product Features",
+          "evidence_type": "text",
+          "source_quote": "Cylindrical implant (parallel walls); V-shape threads; Double threaded implant; Self tapping apex; Grand Morse connection. Indicated for bone types I and II or grafted areas such as bone block."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 51,
+          "section": "Titamax GM Implants - ordering table",
+          "evidence_type": "table",
+          "source_quote": "Titamax GM Implants Ø3.5/3.75/4.0/5.0 in 7.0/8.0/9.0/11.0/13.0/15.0/17.0 mm; Acqua 140.899-140.924, NeoPoros 109.899-109.924 (Ø5.0 lengths up to 13.0)."
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.9,
+        "dimensions": 0.92,
+        "connection": 0.95,
+        "surface": 0.9,
+        "compatibility": 0.8,
+        "images": 0.8
+      },
+
+      "notes": "Ø5.0 offered only up to 13.0 mm per table. Per-SKU article numbers on p51.",
+      "last_updated": "2026-05-21"
+    },
+    {
+      "id": "neodent_helix_gm_narrow",
+      "manufacturer": "Neodent",
+      "brand": "Neodent",
+      "system": "Grand Morse Narrow (NGM)",
+      "product_line": "Helix GM Narrow",
+      "implant_name": "Neodent Helix GM Narrow Implant",
+      "implant_variant": "Helix GM Narrow Ø2.9 (size matrix)",
+      "article_number": null,
+      "article_number_note": "Acqua Ø2.9: length 10=140.1063, 12=140.1064, 14=140.1065.",
+
+      "implant_level": "narrow",
+      "body_shape": "tapered",
+      "apex_shape": "active_apex",
+      "neck_design": null,
+      "collar_design": null,
+
+      "connection_type": "GM Narrow",
+      "connection_geometry": "16 degree Morse taper with internal hexagonal indexation, platform switching, screw-retained interface (Neo Screw)",
+      "platform": "NGM",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "GM Narrow (NGM)",
+      "indexing": "internal_hexagonal_indexed",
+
+      "surface_type": "Acqua",
+      "material": "Titanium grade 4 (commercially pure)",
+      "thread_type": null,
+      "thread_profile": null,
+      "thread_pitch_mm": null,
+      "self_tapping": null,
+      "cutting_flutes": null,
+
+      "diameter_mm": 2.9,
+      "length_mm": null,
+      "available_diameters_mm": [2.9],
+      "available_lengths_mm": [10.0, 12.0, 14.0],
+
+      "indications": ["reduced interdental spaces", "limited bone availability", "immediate esthetic solutions"],
+      "bone_quality_recommendations": [],
+      "drilling_protocol_reference": "Drill Sequence (conventional and guided) p133",
+
+      "compatible_components": {
+        "abutments": ["NGM Micro Abutment", "NGM Universal Abutment"],
+        "ti_bases": ["NGM Titanium Base"],
+        "scan_bodies": [],
+        "healing_abutments": ["NGM Healing Abutment"],
+        "cover_screws": ["NGM Cover Screw (117.024)"],
+        "impression_posts": [],
+        "analogs": [],
+        "multi_unit_abutments": ["NGM Micro Abutment"],
+        "temporary_abutments": ["NGM Temporary Abutment"],
+        "screws": ["Neo Screwdriver (104.060)"],
+        "crowns_or_restorations": ["single-unit restorations"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "GM Narrow (NGM) is a distinct narrow prosthetic platform - NOT interchangeable with the standard GM platform. Components carry the NGM prefix (p134-139). Neo Screwdriver shared between GM and GM Narrow.",
+
+      "identification_features": {
+        "xray_visible_features": ["very narrow 2.9 mm diameter body", "tapered", "internal hexagonal indexed Morse taper"],
+        "visual_features": ["smallest diameter GM-family implant (Ø2.9)", "internal hexagonal index"],
+        "distinguishing_features": ["GM Narrow connection with internal HEXAGONAL index (vs standard GM internal index without hex)"],
+        "similar_to": ["Helix GM"],
+        "not_to_confuse_with": ["Standard Helix GM (different/larger connection, no hex index)"]
+      },
+
+      "images": {
+        "implant_main": "images/implants/neodent_helix_gm_narrow/main.png",
+        "implant_side_view": null,
+        "technical_drawing": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+
+      "source_references": [
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 126,
+          "section": "Neodent Helix GM Narrow",
+          "evidence_type": "text",
+          "source_quote": "The Ø2.9mm Helix GM Narrow provides an immediate, small diameter solution... features the strong and stable GM Narrow connection... commercially pure titanium grade 4... Acqua hydrophilic surface. 16 degree Morse Taper connection; Internal hexagonal indexation; Platform switching; Screw-retained interface."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 133,
+          "section": "Helix GM Narrow Implants - ordering table",
+          "evidence_type": "table",
+          "source_quote": "Helix GM Narrow Implants Ø2.9 / Acqua: 10mm 140.1063, 12mm 140.1064, 14mm 140.1065. NGM Cover Screw 117.024."
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.9,
+        "dimensions": 0.95,
+        "connection": 0.9,
+        "surface": 0.9,
+        "compatibility": 0.75,
+        "images": 0.8
+      },
+
+      "notes": "Distinct NGM prosthetic platform. Thread profile not explicitly stated for the narrow variant in extracted text.",
+      "last_updated": "2026-05-21"
+    },
+    {
+      "id": "neodent_helix_short_gm",
+      "manufacturer": "Neodent",
+      "brand": "Neodent",
+      "system": "Helix Short",
+      "product_line": "Helix Short",
+      "implant_name": "Neodent Helix Short Implant",
+      "implant_variant": "Helix Short (size matrix)",
+      "article_number": null,
+      "article_number_note": "Acqua grid by diameter x length (4.0/5.5/7.0/8.5 mm). E.g. Ø3.75: 140.1082-140.1085; Ø4.0: 140.1066-140.1069; Ø5.0: 140.1070-140.1073; Ø6.0: 140.1074-140.1077; Ø7.0: 140.1078-140.1081.",
+
+      "implant_level": "tissue_level",
+      "body_shape": "tapered",
+      "apex_shape": "apically_tapered",
+      "neck_design": "transmucosal_collar",
+      "collar_design": "anodized smooth transmucosal collar (tissue level)",
+
+      "connection_type": "Helix Short connection",
+      "connection_geometry": "deep internal connection, wide cone on top, internal indexation; built on a new prosthetic platform with transmucosal collar",
+      "platform": "HS",
+      "platform_diameter_mm": null,
+      "prosthetic_platform": "Helix Short (HS)",
+      "indexing": "internal_indexed",
+
+      "surface_type": "Acqua",
+      "material": "Titanium",
+      "thread_type": "single_threaded",
+      "thread_profile": "single trapezoidal threads",
+      "thread_pitch_mm": null,
+      "self_tapping": null,
+      "cutting_flutes": null,
+
+      "diameter_mm": null,
+      "length_mm": null,
+      "available_diameters_mm": [3.75, 4.0, 5.0, 6.0, 7.0],
+      "available_lengths_mm": [4.0, 5.5, 7.0, 8.5],
+
+      "indications": ["vertical bone atrophy", "low vertical bone availability", "alternative to bone graft / sinus lift augmentation"],
+      "bone_quality_recommendations": [],
+      "drilling_protocol_reference": "Drill Sequence p151",
+
+      "compatible_components": {
+        "abutments": ["HS Mini Conical Abutment", "HS Exact", "HS Titanium Custom Abutment"],
+        "ti_bases": ["HS Titanium Base"],
+        "scan_bodies": [],
+        "healing_abutments": ["HS Healing Abutments (106.270, 106.273)"],
+        "cover_screws": ["HS Cover Screw (117.025)"],
+        "impression_posts": ["HS Exact"],
+        "analogs": [],
+        "multi_unit_abutments": ["HS Mini Conical Abutment"],
+        "temporary_abutments": [],
+        "screws": ["Neo Screwdriver (104.060)"],
+        "crowns_or_restorations": ["single and multiple unit restorations"]
+      },
+
+      "cad_cam_libraries": [],
+      "prosthetic_notes": "Helix Short uses its own HS prosthetic platform with a transmucosal collar (tissue-level) - distinct from standard GM. Components carry HS prefix (p152-157).",
+
+      "identification_features": {
+        "xray_visible_features": ["short body with reduced length (4.0-8.5 mm)", "transmucosal collar above bone level", "deep internal connection"],
+        "visual_features": ["short tapered body with single trapezoidal threads", "smooth anodized transmucosal collar", "wide cone connection"],
+        "distinguishing_features": ["tissue-level transmucosal collar combined with very short lengths; single (not double) thread"],
+        "similar_to": ["Helix GM"],
+        "not_to_confuse_with": ["Helix GM bone-level (double thread, GM connection, no transmucosal collar)"]
+      },
+
+      "images": {
+        "implant_main": "images/implants/neodent_helix_short_gm/main.png",
+        "implant_side_view": null,
+        "technical_drawing": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+
+      "source_references": [
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 144,
+          "section": "Neodent Helix Short",
+          "evidence_type": "text",
+          "source_quote": "A remarkable solution for vertical bone atrophy... Body design for progressive stability; Single trapezoidal threads; Apically tapered apex; a wide range of lengths (4.0, 5.5, 7.0, 8.5 mm). The Helix Short connection... built upon a new prosthetic platform... transmucosal collar to allow a deep internal connection."
+        },
+        {
+          "source_id": "neodent_catalog",
+          "file_name": "catalog.pdf",
+          "page": 151,
+          "section": "Helix Short GM Implants - ordering table",
+          "evidence_type": "table",
+          "source_quote": "Helix Short GM Implants in 4.0/5.5/7.0/8.5 mm lengths; diameters Ø3.75/4.0/5.0/6.0/7.0; Acqua article numbers 140.1066-140.1085. HS Cover Screw 117.025."
+        }
+      ],
+
+      "confidence": {
+        "overall": 0.88,
+        "dimensions": 0.9,
+        "connection": 0.85,
+        "surface": 0.85,
+        "compatibility": 0.7,
+        "images": 0.75
+      },
+
+      "notes": "Catalog labels the ordering table 'Helix Short GM Implants' but the connection is a distinct Helix Short (HS) prosthetic platform with transmucosal collar, not the standard GM connection. Treated as tissue_level. Image is a crop of the lengths comparison row on p144.",
+      "last_updated": "2026-05-21"
+    }
+  ]
+}

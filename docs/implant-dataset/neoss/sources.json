@@ -1,0 +1,19 @@
+{
+  "manufacturer": "Neoss",
+  "manufacturer_slug": "neoss",
+  "sources": [
+    {
+      "source_id": "neoss_catalog_2025",
+      "file_name": "catalog-1.pdf",
+      "file_path": "../../implant-catalogs/neoss/catalog-1.pdf",
+      "document_title": "Neoss Product Catalogue UK 2025",
+      "document_type": "product_catalog",
+      "language": "en",
+      "year": 2025,
+      "page_count": 19,
+      "processed": true,
+      "extraction_quality": "high",
+      "notes": "19 physical PDF pages (catalogue spreads ~pp.2-33). Clean text layer + rendered page PNGs under images/pages/. Many embedded product figures per page."
+    }
+  ]
+}
