@@ -1,0 +1,5 @@
+{
+  "datasets": [
+    { "slug": "neoss", "name": "Neoss", "path": "datasets/neoss" }
+  ]
+}

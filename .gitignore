@@ -69,3 +69,6 @@ backend/poc-mcp.db
 
 # --- Playwright MCP browser artifacts ---
 .playwright-mcp/
+
+# nested repo with large copyrighted catalogs — tracked in its own git remote
+docs/

@@ -1,0 +1,1081 @@
+{
+  "manufacturer": "Neoss",
+  "manufacturer_slug": "neoss",
+  "digital_components": [
+    {
+      "id": "neoss_neotell_rfa",
+      "product_ref": "neoss_neotell_rfa",
+      "product_type": "other",
+      "name": "NeoTell Instrument",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "91060",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "RFA implant stability measurement"
+      ],
+      "images": {
+        "main": "images/digital/neoss_neotell_rfa/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Resonance Frequency Device (RFA) NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91060 NeoTell® Instrument Includes NeoTell® Instrument, SmartPeg Mount, TestPeg and USB cable, type A – C",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.7,
+        "images": 0.0
+      },
+      "notes": "Kit includes SmartPeg Mount, TestPeg and USB cable type A–C. Measurement of implant stability begins with NeoTell."
+    },
+    {
+      "id": "neoss_smartpeg_type18_sp",
+      "product_ref": "neoss_smartpeg_type18_sp",
+      "product_type": "other",
+      "name": "SmartPeg Type 18 – Neoss SP",
+      "system": "Neoss ProActive",
+      "platform": "SP",
+      "connection_type": null,
+      "article_number": "91070",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "used with NeoTell RFA device"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91070 SmartPeg Type 18 – Neoss SP",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Used with NeoTell RFA device for SP platform implants."
+    },
+    {
+      "id": "neoss_smartpeg_type38_np",
+      "product_ref": "neoss_smartpeg_type38_np",
+      "product_type": "other",
+      "name": "SmartPeg Type 38 – Neoss NP",
+      "system": "Neoss ProActive",
+      "platform": "NP",
+      "connection_type": null,
+      "article_number": "91071",
+      "compatible_implant_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "used with NeoTell RFA device"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91071 SmartPeg Type 38 – Neoss NP",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Used with NeoTell RFA device for NP platform implants."
+    },
+    {
+      "id": "neoss_smartpeg_type52_access",
+      "product_ref": "neoss_smartpeg_type52_access",
+      "product_type": "other",
+      "name": "SmartPeg Type 52 – Neoss Access Abutment",
+      "system": "Neoss ProActive",
+      "platform": "Access",
+      "connection_type": null,
+      "article_number": "91072",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "used with NeoTell RFA device"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91072 SmartPeg Type 52 – Neoss Access Abutment",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Used with NeoTell RFA device on Neoss Access Abutment."
+    },
+    {
+      "id": "neoss_smartpeg_type98_multiunit",
+      "product_ref": "neoss_smartpeg_type98_multiunit",
+      "product_type": "other",
+      "name": "SmartPeg Type 98 – Neoss Multi Unit Abutment",
+      "system": "Neoss ProActive",
+      "platform": "Multi-Unit",
+      "connection_type": null,
+      "article_number": "91073",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "used with NeoTell RFA device"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91073 SmartPeg Type 98 – Neoss Multi Unit Abutment",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Used with NeoTell RFA device on Neoss Multi Unit Abutment."
+    },
+    {
+      "id": "neoss_smartpeg_mount",
+      "product_ref": "neoss_smartpeg_mount",
+      "product_type": "other",
+      "name": "Neoss SmartPeg Mount",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "91075",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "mounting SmartPegs for NeoTell RFA"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "NeoTell",
+          "evidence_type": "text",
+          "source_quote": "91075 Neoss SmartPeg Mount",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.85,
+        "identity": 0.9,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.6,
+        "images": 0.0
+      },
+      "notes": "Accessory for mounting SmartPegs."
+    },
+    {
+      "id": "neoss_neoscan_1000",
+      "product_ref": "neoss_neoscan_1000",
+      "product_type": "other",
+      "name": "NeoScan 1000 Intraoral Scanner",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "91000",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "EasyDigital workflow",
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_neoscan_1000/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Intraoral Scanners NeoScan 1000",
+          "evidence_type": "text",
+          "source_quote": "91000 NeoScan™ 1000 Intraoral Scanner Includes Handpiece, 4 tips (2 × S, 2 × L), Holder Set, Manuals, Suitcase.",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.7,
+        "images": 0.0
+      },
+      "notes": "Includes Handpiece, 4 tips (2×S, 2×L), Holder Set, Manuals, Suitcase. Accessories: Tip L TP102N (91012), Tip S TP103N (91013), Trolley (91022), warranty extensions 91024/91026/91027. Part of EasyDigital workflow."
+    },
+    {
+      "id": "neoss_neoscan_2000",
+      "product_ref": "neoss_neoscan_2000",
+      "product_type": "other",
+      "name": "NeoScan 2000 Intraoral Scanner",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "91001",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "EasyDigital workflow",
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_neoscan_2000/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Intraoral Scanners NeoScan 2000",
+          "evidence_type": "text",
+          "source_quote": "91001 NeoScan™ 2000 Intraoral Scanner Includes Handpiece, 4 tips (2 × S, 2 × L), Charging holder, 2 batteries, Stand, Manuals, Wi-Fi adaptor, Suitcase.",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.7,
+        "images": 0.0
+      },
+      "notes": "Includes Handpiece, 4 tips (2×S, 2×L), Charging holder, 2 batteries, Stand, Manuals, Wi-Fi adaptor, Suitcase. Accessories: Tip L TP102N (91014), Tip S TP103N (91015), Battery 2pcs (91040), warranty extensions 91032/91033/91034. Part of EasyDigital workflow."
+    },
+    {
+      "id": "neoss_scanpeg",
+      "product_ref": "neoss_scanpeg",
+      "product_type": "scan_post",
+      "name": "ScanPeg",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "31365",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [
+        "neoss_cad_cam_library",
+        "neoss_neoscan_1000",
+        "neoss_neoscan_2000"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "digital impression with Esthetic Healing Abutments"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scanpeg/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "ScanPeg",
+          "evidence_type": "text",
+          "source_quote": "31365 ScanPeg – 5 pcs Used only with Esthetic Healing Abutments",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.85,
+        "identity": 0.9,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.7,
+        "images": 0.0
+      },
+      "notes": "Sold 5 pcs. Used only with Esthetic Healing Abutments (31360–31364), which each include Titanium Screw and a ScanPeg, for digital impressions."
+    },
+    {
+      "id": "neoss_scan_body_np",
+      "product_ref": "neoss_scan_body_np",
+      "product_type": "scan_body",
+      "name": "Scan Body Ti Neoss NP",
+      "system": "Neoss ProActive",
+      "platform": "NP",
+      "connection_type": null,
+      "article_number": "31451",
+      "compatible_implant_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "compatible_product_ids": [
+        "neoss_cad_cam_library",
+        "neoss_neoscan_1000",
+        "neoss_neoscan_2000",
+        "neoss_proactive_straight_implant_np"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scan_body_np/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Scan Bodies",
+          "evidence_type": "text",
+          "source_quote": "31451 Scan Body Ti Neoss® NP - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Titanium scan body, NP platform. Also available 5 pcs (31459). Compatible with ScanKey Kit – NP."
+    },
+    {
+      "id": "neoss_scan_body_sp",
+      "product_ref": "neoss_scan_body_sp",
+      "product_type": "scan_body",
+      "name": "Scan Body Ti Neoss SP",
+      "system": "Neoss ProActive",
+      "platform": "SP",
+      "connection_type": null,
+      "article_number": "31452",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_cad_cam_library",
+        "neoss_neoscan_1000",
+        "neoss_neoscan_2000",
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scan_body_sp/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Scan Bodies",
+          "evidence_type": "text",
+          "source_quote": "31452 Scan Body Ti Neoss® SP - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Titanium scan body, SP platform. Also available 5 pcs (31460). Compatible with ScanKey Kit (31452, 31453, 31458)."
+    },
+    {
+      "id": "neoss_scan_body_access",
+      "product_ref": "neoss_scan_body_access",
+      "product_type": "scan_body",
+      "name": "Scan Body Ti Neoss Access",
+      "system": "Neoss ProActive",
+      "platform": "Access",
+      "connection_type": null,
+      "article_number": "31453",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_cad_cam_library",
+        "neoss_neoscan_1000",
+        "neoss_neoscan_2000",
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scan_body_access/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Scan Bodies",
+          "evidence_type": "text",
+          "source_quote": "31453 Scan Body Ti Neoss® Access - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Titanium scan body, Access platform. Also available 5 pcs (31461). Compatible with ScanKey Kit (31452, 31453, 31458)."
+    },
+    {
+      "id": "neoss_scan_body_multiunit",
+      "product_ref": "neoss_scan_body_multiunit",
+      "product_type": "scan_body",
+      "name": "Scan Body Ti Neoss Multi-Unit",
+      "system": "Neoss ProActive",
+      "platform": "Multi-Unit",
+      "connection_type": null,
+      "article_number": "31458",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_cad_cam_library",
+        "neoss_neoscan_1000",
+        "neoss_neoscan_2000",
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "intraoral scanning / digital impression"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scan_body_multiunit/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Scan Bodies",
+          "evidence_type": "text",
+          "source_quote": "31458 Scan Body Ti Neoss® Multi-Unit - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Titanium scan body, Multi-Unit platform. Also available 5 pcs (31462). Compatible with ScanKey Kit (31452, 31453, 31458)."
+    },
+    {
+      "id": "neoss_scankey_kit",
+      "product_ref": "neoss_scankey_kit",
+      "product_type": "other",
+      "name": "ScanKey Kit",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "31459",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "available as STL files for lab printing, download at neoss.com",
+        "compatible with Scan Body 31452, 31453, 31458"
+      ],
+      "images": {
+        "main": "images/digital/neoss_scankey_kit/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "ScanKey / Scan Bodies",
+          "evidence_type": "text",
+          "source_quote": "ScanKey Kit- 6 pcs (Art. No. 31459); The ScanKey Kit works is compatible with the Scan Body 31452, 31453 and 31458. The ScanKey Kits are available as STL files for lab printing. Download the ScanKey at neoss.com.",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.8,
+        "identity": 0.85,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.85,
+        "images": 0.0
+      },
+      "notes": "Physical kit 6 pcs (Art. No. 31459, listed in Scan Bodies table). Also available as STL files for lab printing (download at neoss.com). Compatible with Scan Body 31452 (SP), 31453 (Access), 31458 (Multi-Unit)."
+    },
+    {
+      "id": "neoss_scankey_np",
+      "product_ref": "neoss_scankey_np",
+      "product_type": "other",
+      "name": "ScanKey, NP",
+      "system": "Neoss ProActive",
+      "platform": "NP",
+      "connection_type": null,
+      "article_number": null,
+      "compatible_implant_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "available as STL files for lab printing, download at neoss.com",
+        "compatible with Scan Body 31451"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "ScanKey",
+          "evidence_type": "text",
+          "source_quote": "ScanKey, NP — The ScanKey Kit – NP is compatible with the Scan Body 31451.",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.8,
+        "identity": 0.85,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.85,
+        "images": 0.0
+      },
+      "notes": "No article number printed for the NP variant in the catalogue. Available as STL files for lab printing (download at neoss.com). Compatible with Scan Body 31451 (NP)."
+    },
+    {
+      "id": "neoss_digital_analog_np",
+      "product_ref": "neoss_digital_analog_np",
+      "product_type": "digital_analog",
+      "name": "Digital Analog Neoss NP",
+      "system": "Neoss ProActive",
+      "platform": "NP",
+      "connection_type": null,
+      "article_number": "31470",
+      "compatible_implant_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_straight_implant_np"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "digital/printed model workflow"
+      ],
+      "images": {
+        "main": "images/digital/neoss_digital_analog_np/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Digital Analogs",
+          "evidence_type": "text",
+          "source_quote": "31470 Digital Analog Neoss® NP - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "NP digital analog. Also available 5 pcs (31474). Fixation Screw (31478 1pc / 31479 5pcs) and Fixation Tool (STL download at neoss.com) belong to the same Digital Analog system."
+    },
+    {
+      "id": "neoss_digital_analog_sp",
+      "product_ref": "neoss_digital_analog_sp",
+      "product_type": "digital_analog",
+      "name": "Digital Analog Neoss SP",
+      "system": "Neoss ProActive",
+      "platform": "SP",
+      "connection_type": null,
+      "article_number": "31471",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "digital/printed model workflow"
+      ],
+      "images": {
+        "main": "images/digital/neoss_digital_analog_sp/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Digital Analogs",
+          "evidence_type": "text",
+          "source_quote": "31471 Digital Analog Neoss® SP - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.85,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "SP digital analog. Also available 5 pcs (31475). Shares Fixation Screw/Tool with the Digital Analog system."
+    },
+    {
+      "id": "neoss_digital_analog_access",
+      "product_ref": "neoss_digital_analog_access",
+      "product_type": "digital_analog",
+      "name": "Digital Analog Neoss Access",
+      "system": "Neoss ProActive",
+      "platform": "Access",
+      "connection_type": null,
+      "article_number": "31472",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "digital/printed model workflow"
+      ],
+      "images": {
+        "main": "images/digital/neoss_digital_analog_access/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Digital Analogs",
+          "evidence_type": "text",
+          "source_quote": "31472 Digital Analog Neoss® Access - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Access digital analog. Also available 5 pcs (31476)."
+    },
+    {
+      "id": "neoss_digital_analog_multiunit",
+      "product_ref": "neoss_digital_analog_multiunit",
+      "product_type": "digital_analog",
+      "name": "Digital Analog Neoss Multi-Unit",
+      "system": "Neoss ProActive",
+      "platform": "Multi-Unit",
+      "connection_type": null,
+      "article_number": "31473",
+      "compatible_implant_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "compatible_product_ids": [
+        "neoss_proactive_edge_implant_sp",
+        "neoss_proactive_sinus_implant_sp",
+        "neoss_proactive_straight_implant_sp",
+        "neoss_proactive_tapered_implant_sp",
+        "neoss_proactive_wide_implant_sp"
+      ],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "digital/printed model workflow"
+      ],
+      "images": {
+        "main": "images/digital/neoss_digital_analog_multiunit/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Digital Analogs",
+          "evidence_type": "text",
+          "source_quote": "31473 Digital Analog Neoss® Multi-Unit - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.9,
+        "identity": 0.95,
+        "dimensions": 0.0,
+        "connection": 0.8,
+        "compatibility": 0.8,
+        "images": 0.0
+      },
+      "notes": "Multi-Unit digital analog. Also available 5 pcs (31477)."
+    },
+    {
+      "id": "neoss_digital_analog_fixation_screw",
+      "product_ref": "neoss_digital_analog_fixation_screw",
+      "product_type": "digital_analog",
+      "name": "Digital Analog Neoss Fixation Screw",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": "31478",
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [],
+      "cad_cam_libraries": [],
+      "workflow_use": [
+        "fixation of digital analogs"
+      ],
+      "images": {
+        "main": "images/digital/neoss_digital_analog_fixation_screw/main.png",
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": "Digital Analogs",
+          "evidence_type": "text",
+          "source_quote": "31478 Digital Analog Neoss® Fixation Screw - 1 pc",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.85,
+        "identity": 0.9,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.7,
+        "images": 0.0
+      },
+      "notes": "Fixation Screw for Digital Analogs. Also available 5 pcs (31479). Accompanying Fixation Tool is available as an STL file for lab printing (download at neoss.com)."
+    },
+    {
+      "id": "neoss_cad_cam_library",
+      "product_ref": "neoss_cad_cam_library",
+      "product_type": "cad_cam_library",
+      "name": "Neoss EasyDigital STL / CAD-CAM Library",
+      "system": "Neoss ProActive",
+      "platform": null,
+      "connection_type": null,
+      "article_number": null,
+      "compatible_implant_ids": [],
+      "compatible_product_ids": [
+        "neoss_generic_single_screw_retained_crown"
+      ],
+      "cad_cam_libraries": [
+        "ScanKey Kit STL (lab printing)",
+        "ScanKey Kit – NP STL",
+        "Digital Analog Fixation Tool STL"
+      ],
+      "workflow_use": [
+        "EasyDigital workflow",
+        "STL files for lab printing, download at neoss.com"
+      ],
+      "images": {
+        "main": null,
+        "technical_drawing": null,
+        "side_view": null,
+        "xray_example": null,
+        "catalog_crops": []
+      },
+      "source_references": [
+        {
+          "source_id": "neoss_catalog_2025",
+          "file_name": "catalog-1.pdf",
+          "page": 9,
+          "section": "Digital",
+          "table": null,
+          "evidence_type": "text",
+          "source_quote": "The ScanKey Kits are available as STL files for lab printing. Download the ScanKey at neoss.com. ... The Fixation Tool is available as an STL file for lab printing. Download the Tool STL file at neoss.com.",
+          "image_crop_path": "images/pages/source_neoss_catalog_2025_page_09.png"
+        }
+      ],
+      "confidence": {
+        "overall": 0.55,
+        "identity": 0.6,
+        "dimensions": 0.0,
+        "connection": 0.0,
+        "compatibility": 0.6,
+        "images": 0.0
+      },
+      "notes": "Aggregate record for Neoss digital/STL downloadable resources referenced on the Digital page (ScanKey STL, Fixation Tool STL, EasyDigital workflow). The page does not name a discrete 'CAD-CAM library' product or article number; the ARC custom-prosthetics design service is referenced separately on prosthetics pages (see page 26). No standalone catalogue product line for a CAD/CAM library on page 9."
+    }
+  ]
+}
